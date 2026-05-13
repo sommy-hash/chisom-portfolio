@@ -42,6 +42,7 @@
   transform: translateY(100%);
   pointer-events: none;
   will-change: transform;
+  overflow: hidden;
 }
 
 /* Phase 1 — slides up to cover the page */
@@ -58,7 +59,8 @@
 
 /* Phase 3 — sweeps upward to reveal the new page */
 .page-curtain.is-leaving {
-  animation: curtain-out 0.52s cubic-bezier(0.87, 0, 0.13, 1) forwards;
+  transform: translateY(0);
+  animation: curtain-out 0.52s cubic-bezier(0.87, 0, 0.13, 1) both;
   pointer-events: none;
 }
 

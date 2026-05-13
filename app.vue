@@ -14,18 +14,14 @@ const pageTransition = {
   },
 
   onEnter(_el, done) {
-    window.scrollTo({ top: 0, behavior: 'instant' })
-    // Double rAF ensures the browser has painted the 'covering' state
-    // before we start the reveal animation, preventing a single-frame flash.
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        curtainPhase.value = 'leaving'
-        setTimeout(() => {
-          curtainPhase.value = 'idle'
-          done()
-        }, 540)
-      })
-    })
+    window.scrollTo(0, 0)
+    setTimeout(() => {
+      curtainPhase.value = 'leaving'
+      setTimeout(() => {
+        curtainPhase.value = 'idle'
+        done()
+      }, 560)
+    }, 50)
   },
 }
 </script>
