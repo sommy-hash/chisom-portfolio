@@ -5,6 +5,7 @@
     viewBox="0 0 36 36"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
+    class="max-md:w-5 max-md:h-5 flex-none"
   >
     <g clip-path="url(#clip0_237_94400)">
       <path

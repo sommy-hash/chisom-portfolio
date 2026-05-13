@@ -16,7 +16,7 @@
       </p>
     </div>
     <div
-      class="font-mlish text-2xl/none font-bold mt-18 max-md:mt-8 flex items-center gap-4 max-md:flex-col max-md:items-stretch"
+      class="font-mlish text-2xl/none max-md:text-base/none font-bold mt-18 max-md:mt-8 flex items-center gap-4 max-md:flex-col max-md:items-stretch"
     >
       <button class="gradient-border rounded-[100px] p-[2px]">
         <div
