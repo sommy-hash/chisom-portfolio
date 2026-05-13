@@ -46,7 +46,7 @@
       </div>
 
       <p
-        class="mt-20 max-md:mt-8 text-center font-mulish text-[#999999] text-base/none font-semibold"
+        class="mt-20 max-md:mt-8 text-center font-mulish text-[#999999] text-base/none max-md:text-[11px]/none font-semibold"
       >
         © 2026 Chisom Chukwuemeka-Eke. All rights reserved.
       </p>

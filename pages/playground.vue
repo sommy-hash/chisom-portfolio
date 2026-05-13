@@ -20,12 +20,12 @@ const images = [
 </script>
 
 <template>
-  <div class="container mx-auto pt-16 pb-30 max-md:pb-16 max-md:px-4">
+  <div class="container mx-auto pt-[147px] max-md:pt-[70px] pb-30 max-md:pb-16 max-md:px-4">
     <NuxtLink
       to="/"
-      class="font-mulish text-[#999999] text-[16px]/none font-semibold flex items-center gap-2 mb-10"
+      class="font-mulish text-[#999999] text-[24px]/none max-md:text-[14px]/none font-semibold flex items-center gap-4 max-md:gap-2 mb-15 max-md:mb-8"
     >
-      <UIcon name="i-lucide-arrow-left" class="size-4" />
+      <icons-arrow-left />
       Back to home
     </NuxtLink>
 
@@ -41,16 +41,20 @@ const images = [
       created for the fun of figuring things out.
     </p>
 
-    <div class="grid grid-cols-2 gap-x-6 gap-y-10 max-md:gap-y-6 mt-15 max-md:mt-8 max-md:grid-cols-1">
+    <div
+      class="grid grid-cols-2 gap-x-6 gap-y-10 max-md:gap-y-6 mt-15 max-md:mt-8 max-md:grid-cols-1"
+    >
       <div v-for="img in images" :key="img.src">
         <div class="rounded-[20px] overflow-hidden">
           <img :src="img.src" class="w-full object-cover" draggable="false" />
         </div>
         <div class="mt-6 max-md:mt-3 flex items-center justify-between">
-          <span class="font-mulish font-semibold text-[#999999] text-2xl/none max-md:text-sm/none">
+          <span
+            class="font-mulish font-semibold text-[#999999] text-2xl/none max-md:text-sm/none"
+          >
             {{ img.label }}
           </span>
-          <icons-arrow-up />
+          <icons-arrow-up class="text-[#999999]" />
         </div>
       </div>
     </div>
