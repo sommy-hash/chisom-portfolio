@@ -41,15 +41,13 @@ const images = [
       created for the fun of figuring things out.
     </p>
 
-    <div class="grid grid-cols-2 gap-6 mt-12 max-md:grid-cols-1">
+    <div class="grid grid-cols-2 gap-x-6 gap-y-10 max-md:gap-y-6 mt-15 max-md:mt-8 max-md:grid-cols-1">
       <div v-for="img in images" :key="img.src">
         <div class="rounded-[20px] overflow-hidden">
           <img :src="img.src" class="w-full object-cover" draggable="false" />
         </div>
-        <div class="mt-3 flex items-center justify-between">
-          <span
-            class="font-mulish font-semibold text-[#2A2A2A] text-[18px]/none"
-          >
+        <div class="mt-6 max-md:mt-3 flex items-center justify-between">
+          <span class="font-mulish font-semibold text-[#999999] text-2xl/none max-md:text-sm/none">
             {{ img.label }}
           </span>
           <icons-arrow-up />

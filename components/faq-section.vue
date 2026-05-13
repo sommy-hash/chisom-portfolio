@@ -72,7 +72,7 @@ const faqs = [
               class="overflow-hidden"
             >
               <p
-                class="font-mulish text-[#999999] text-[18px]/[28px] font-semibold pb-8"
+                class="font-mulish text-[#999999] text-[18px]/[28px] max-md:text-[13px]/[20px] font-semibold pb-8 max-md:pb-5"
               >
                 {{ faq.a }}
               </p>
