@@ -1,0 +1,27 @@
+@import url("https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..900;1,200..900&family=Afacad:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme {
+  --font-mulish: 'Mulish', sans-serif;
+  --font-afacad: 'Afacad', sans-serif;
+  --font-ibm-plex-mono: 'IBM Plex Mono', monospace;
+}
+
+@layer utilities {
+  .underline-dots {
+    background-image: radial-gradient(circle, #999999 1.5px, transparent 1.5px);
+    background-size: 6px 3px;
+    background-repeat: repeat-x;
+    background-position: 0 100%;
+    padding-bottom: 6px;
+  }
+}
+
+@layer base {
+  body {
+    background-color: unset;
+    color: unset;
+    color-scheme: unset;
+  }
+}
