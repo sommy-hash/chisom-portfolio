@@ -1,5 +1,5 @@
 <script setup>
-import { Motion, AnimatePresence } from "motion-v";
+import { Motion } from "motion-v";
 
 const route = useRoute();
 const isMenuOpen = ref(false);
@@ -73,13 +73,11 @@ const closeMenu = () => { isMenuOpen.value = false; };
     </div>
 
     <!-- Mobile full-screen overlay -->
-    <AnimatePresence>
       <Motion
         v-if="isMenuOpen"
         key="mobile-nav"
         :initial="{ y: '-100%' }"
         :animate="{ y: '0%' }"
-        :exit="{ y: '-100%' }"
         :transition="{ duration: 0.48, ease: [0.87, 0, 0.13, 1] }"
         class="md:hidden fixed inset-0 z-[9000] bg-white flex flex-col px-6 pt-6 pb-10"
       >
@@ -137,6 +135,5 @@ const closeMenu = () => { isMenuOpen.value = false; };
           </a>
         </Motion>
       </Motion>
-    </AnimatePresence>
   </section>
 </template>
