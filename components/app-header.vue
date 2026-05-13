@@ -13,7 +13,7 @@ const links = [
 const isActive = (to) =>
   to === "/" ? route.path === "/" : route.path.startsWith(to);
 
-const closeMenu = () => { isMenuOpen.value = false; };
+watch(() => route.path, () => { isMenuOpen.value = false; });
 </script>
 
 <template>
@@ -37,18 +37,9 @@ const closeMenu = () => { isMenuOpen.value = false; };
 
         <!-- Desktop nav -->
         <nav class="h-[51px] max-md:hidden">
-          <ul
-            class="flex items-center gap-10 font-semibold text-[28px]/[37px] font-afacad text-[#999999]"
-          >
-            <li
-              v-for="link in links"
-              :key="link.to"
-              class="relative pb-[10px] h-[51px]"
-            >
-              <NuxtLink
-                :to="link.to"
-                :class="isActive(link.to) ? 'text-[#2A2A2A]' : 'text-[#999999]'"
-              >
+          <ul class="flex items-center gap-10 font-semibold text-[28px]/[37px] font-afacad text-[#999999]">
+            <li v-for="link in links" :key="link.to" class="relative pb-[10px] h-[51px]">
+              <NuxtLink :to="link.to" :class="isActive(link.to) ? 'text-[#2A2A2A]' : 'text-[#999999]'">
                 {{ link.label }}
               </NuxtLink>
               <Motion
@@ -62,70 +53,49 @@ const closeMenu = () => { isMenuOpen.value = false; };
         </nav>
 
         <!-- Mobile hamburger -->
-        <button
-          class="md:hidden flex items-center justify-center"
-          aria-label="Open menu"
-          @click="isMenuOpen = true"
-        >
+        <button class="md:hidden p-1" @click="isMenuOpen = true">
           <UIcon name="i-lucide-menu" class="size-6 text-[#2A2A2A]" />
         </button>
       </header>
     </div>
 
-    <!-- Mobile full-screen overlay -->
-      <Motion
+    <!-- Mobile overlay — teleported to body to avoid stacking context issues -->
+    <Teleport to="body">
+      <div
         v-if="isMenuOpen"
-        key="mobile-nav"
-        :initial="{ y: '-100%' }"
-        :animate="{ y: '0%' }"
-        :transition="{ duration: 0.48, ease: [0.87, 0, 0.13, 1] }"
-        class="md:hidden fixed inset-0 z-[9000] bg-white flex flex-col px-6 pt-6 pb-10"
+        class="fixed inset-0 z-[9000] bg-white flex flex-col px-6 pt-6 pb-10"
       >
         <!-- Top row -->
         <div class="flex items-center justify-between">
           <div class="flex gap-3 items-center">
-            <div class="size-9 rounded-[6px] overflow-hidden">
+            <div class="size-9 rounded-[6px] overflow-hidden flex-none">
               <img src="/chisom.jpg" class="w-full h-full object-cover" />
             </div>
             <span class="font-mulish font-bold text-[#2A2A2A] text-[13px]/none">
               Chisom Chukwuemeka-Eke
             </span>
           </div>
-          <button
-            class="flex items-center justify-center p-1"
-            aria-label="Close menu"
-            @click="closeMenu"
-          >
+          <button class="p-1" @click="isMenuOpen = false">
             <UIcon name="i-lucide-x" class="size-5 text-[#2A2A2A]" />
           </button>
         </div>
 
         <!-- Nav links -->
         <nav class="flex-1 flex flex-col justify-center gap-1">
-          <Motion
-            v-for="(link, i) in links"
+          <NuxtLink
+            v-for="link in links"
             :key="link.to"
-            :initial="{ opacity: 0, y: 20 }"
-            :animate="{ opacity: 1, y: 0 }"
-            :transition="{ duration: 0.35, delay: 0.12 + i * 0.07, ease: 'easeOut' }"
+            :to="link.to"
+            class="font-afacad font-bold text-[56px]/[64px] block"
+            :class="isActive(link.to) ? 'text-[#2A2A2A]' : 'text-[#CCCCCC]'"
+            @click="isMenuOpen = false"
           >
-            <NuxtLink
-              :to="link.to"
-              class="font-afacad font-bold text-[56px]/[64px] block"
-              :class="isActive(link.to) ? 'text-[#2A2A2A]' : 'text-[#CCCCCC]'"
-              @click="closeMenu"
-            >
-              {{ link.label }}
-            </NuxtLink>
-          </Motion>
+            {{ link.label }}
+          </NuxtLink>
         </nav>
 
         <!-- Bottom -->
-        <Motion
-          :initial="{ opacity: 0 }"
-          :animate="{ opacity: 1 }"
-          :transition="{ duration: 0.3, delay: 0.38 }"
-        >
+        <div>
           <dashed-divider class="mb-5" />
           <a
             href="mailto:sommyeke@gmail.com"
@@ -133,7 +103,8 @@ const closeMenu = () => { isMenuOpen.value = false; };
           >
             sommyeke@gmail.com
           </a>
-        </Motion>
-      </Motion>
+        </div>
+      </div>
+    </Teleport>
   </section>
 </template>
