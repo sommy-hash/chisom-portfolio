@@ -54,12 +54,12 @@ const projects = [
 </script>
 
 <template>
-  <div class="container mx-auto pt-16 pb-30 max-md:pb-16 max-md:px-4">
+  <div class="container mx-auto pt-[147px] max-md:pt-[70px] pb-30 max-md:pb-16 max-md:px-4">
     <NuxtLink
       to="/"
-      class="font-mulish text-[#999999] text-[16px]/none font-semibold flex items-center gap-2 mb-10"
+      class="font-mulish text-[#999999] text-[24px]/none max-md:text-[14px]/none font-semibold flex items-center gap-4 max-md:gap-2 mb-15 max-md:mb-8"
     >
-      <UIcon name="i-lucide-arrow-left" class="size-4" />
+      <icons-arrow-left />
       Back to home
     </NuxtLink>
 
@@ -68,13 +68,17 @@ const projects = [
     >
       <icons-bag /> Completed Projects
     </h1>
-    <p class="font-mulish text-[#999999] text-[18px]/[28px] max-md:text-[13px]/[20px] font-semibold mt-4">
+    <p
+      class="font-mulish text-[#999999] text-[18px]/[28px] max-md:text-[13px]/[20px] font-semibold mt-4"
+    >
       A few projects I've helped turn from ideas into actual products. Some are
       live, some are evolving, and I'll keep updating this section as new work
       gets released.
     </p>
 
-    <div class="grid grid-cols-2 gap-x-20 gap-y-30 mt-12 max-md:grid-cols-1 max-md:gap-y-12">
+    <div
+      class="grid grid-cols-2 gap-x-20 gap-y-30 mt-12 max-md:grid-cols-1 max-md:gap-y-12"
+    >
       <project-card
         v-for="project in projects"
         :key="project.name"
