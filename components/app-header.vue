@@ -63,10 +63,9 @@ watch(() => route.path, () => { isMenuOpen.value = false; });
 
     <!-- Mobile menu -->
     <Teleport to="body">
-      <Transition name="menu">
         <div
           v-if="isMenuOpen"
-          class="fixed inset-0 z-[9000] bg-white flex flex-col px-6 pt-6 pb-10"
+          class="mobile-nav fixed inset-0 z-[9000] bg-white flex flex-col px-6 pt-6 pb-10"
         >
           <!-- Header row -->
           <div class="flex items-center justify-between">
@@ -109,20 +108,19 @@ watch(() => route.path, () => { isMenuOpen.value = false; });
             </a>
           </div>
         </div>
-      </Transition>
     </Teleport>
   </section>
 </template>
 
 <style scoped>
-/* Overlay slide in/out */
-.menu-enter-active,
-.menu-leave-active {
-  transition: transform 0.44s cubic-bezier(0.87, 0, 0.13, 1);
+/* Overlay slides in from top on mount — v-if removes it instantly on close */
+.mobile-nav {
+  animation: nav-in 0.44s cubic-bezier(0.87, 0, 0.13, 1) both;
 }
-.menu-enter-from,
-.menu-leave-to {
-  transform: translateY(-100%);
+
+@keyframes nav-in {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(0); }
 }
 
 /* Links stagger up */
@@ -139,10 +137,7 @@ watch(() => route.path, () => { isMenuOpen.value = false; });
 }
 
 @keyframes link-in {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fade-in {
