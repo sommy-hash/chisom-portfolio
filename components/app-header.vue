@@ -26,7 +26,7 @@ watch(() => route.path, () => { isMenuOpen.value = false; });
           <div class="size-[100px] max-md:size-[56px] rounded-[8px] overflow-hidden">
             <img src="/chisom.jpg" class="w-full h-full object-cover" />
           </div>
-          <div class="space-y-2 font-mulish">
+          <div class="space-y-2 max-md:space-y-0.5 font-mulish">
             <h1 class="text-[#2A2A2A] text-[28px]/[35px] max-md:text-[16px]/[22px] font-bold">
               Chisom Chukwuemeka-Eke
             </h1>
