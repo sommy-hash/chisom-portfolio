@@ -38,11 +38,12 @@ const iconMap = {
 <template>
   <div class="container mx-auto max-md:px-4">
     <div class="pt-40 pb-50 max-md:pt-10 max-md:pb-16">
-      <h1 class="font-afacad text-[#2A2A2A] text-[48px]/[56px] max-md:text-[28px]/[36px] font-bold">
+      <h1 v-reveal class="font-afacad text-[#2A2A2A] text-[48px]/[56px] max-md:text-[28px]/[36px] font-bold">
         Still Here?<br />
         We should probably talk.
       </h1>
       <p
+        v-reveal="{ delay: 120 }"
         class="mt-6 font-mulish text-[#999999] text-[20px]/[30px] max-md:text-[14px]/[22px] font-semibold max-w-[1260px]"
       >
         I'm open to freelance, contract, and full-time opportunities. Whether
@@ -54,12 +55,13 @@ const iconMap = {
 
     <div class="mt-24 max-md:mt-8">
       <h2
+        v-reveal
         class="font-afacad font-semibold text-[#2A2A2A] text-[32px]/none max-md:text-[20px]/none mb-16 max-md:mb-8"
       >
         Best Ways To Reach Me
       </h2>
 
-      <div class="max-w-[912px] mx-auto space-y-2">
+      <div v-reveal="{ stagger: 90 }" class="max-w-[912px] mx-auto space-y-2">
         <div v-for="item in links" :key="item.id" class="pt-8 max-md:pt-5">
           <div class="flex items-center gap-4 mb-4">
             <component :is="iconMap[item.iconName as keyof typeof iconMap]" />
@@ -67,7 +69,7 @@ const iconMap = {
               {{ item.label }}
             </span>
           </div>
-          <div class="flex items-center gap-4">
+          <div class="group flex items-center gap-4">
             <a
               :href="item.href"
               :target="item.external ? '_blank' : undefined"
@@ -77,8 +79,10 @@ const iconMap = {
             >
               {{ item.value }}
             </a>
-            <icons-download v-if="item.download" />
-            <icons-arrow-up v-else class="text-[#999999] flex-none" />
+            <span class="inline-flex transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:translate-x-[2px]">
+              <icons-download v-if="item.download" />
+              <icons-arrow-up v-else class="text-[#999999] flex-none" />
+            </span>
           </div>
           <dashed-divider class="mt-8 max-md:mt-5" />
         </div>

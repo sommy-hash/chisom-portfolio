@@ -17,14 +17,18 @@ const { data: hero } = await useAsyncData('hero', () => $fetch('/api/hero'))
       </div>
 
       <div class="text-center">
-        <h2 class="font-afacad font-bold text-[#2A2A2A] text-[36px]/[48px] max-md:text-[22px]/[30px]">
+        <h2 v-reveal class="font-afacad font-bold text-[#2A2A2A] text-[36px]/[48px] max-md:text-[22px]/[30px]">
           Have A Product In Mind? Let's Make It Feel Effortless To Use.
         </h2>
         <NuxtLink
+          v-reveal="{ delay: 120 }"
           to="/contact"
-          class="inline-flex items-center gap-3 font-afacad font-semibold text-[#999999] text-[24px]/[30px] max-md:text-[15px]/[22px] mt-4"
+          class="group inline-flex items-center gap-3 font-afacad font-semibold text-[#999999] text-[24px]/[30px] max-md:text-[15px]/[22px] mt-4 transition-colors duration-200 hover:text-[#2A2A2A]"
         >
-          Book a call <icons-arrow-up />
+          Book a call
+          <span class="inline-flex transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:translate-x-[2px]">
+            <icons-arrow-up />
+          </span>
         </NuxtLink>
       </div>
 
@@ -33,7 +37,7 @@ const { data: hero } = await useAsyncData('hero', () => $fetch('/api/hero'))
       <div class="mt-10 flex items-center justify-between max-md:flex-col max-md:items-start max-md:gap-5">
         <a
           :href="`mailto:${hero?.email}`"
-          class="font-mulish text-[#999999] text-2xl max-md:text-sm font-semibold flex items-center gap-3"
+          class="font-mulish text-[#999999] text-2xl max-md:text-sm font-semibold flex items-center gap-3 transition-colors duration-200 hover:text-[#2A2A2A]"
         >
           {{ hero?.email }}
           <icons-copy />
@@ -42,16 +46,22 @@ const { data: hero } = await useAsyncData('hero', () => $fetch('/api/hero'))
           <a
             href="https://x.com/_nanasommy_"
             target="_blank"
-            class="font-afacad font-semibold flex items-center gap-2"
+            class="group font-afacad font-semibold flex items-center gap-2"
           >
-            X (formerly known as Twitter) <icons-arrow-up />
+            X (formerly known as Twitter)
+            <span class="inline-flex transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:translate-x-[2px]">
+              <icons-arrow-up />
+            </span>
           </a>
           <a
             href="https://linkedin.com/in/chisom-chukwuemeka-eke/"
             target="_blank"
-            class="font-afacad font-semibold flex items-center gap-2"
+            class="group font-afacad font-semibold flex items-center gap-2"
           >
-            LinkedIn <icons-arrow-up />
+            LinkedIn
+            <span class="inline-flex transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:translate-x-[2px]">
+              <icons-arrow-up />
+            </span>
           </a>
         </div>
       </div>

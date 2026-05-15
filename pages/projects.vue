@@ -26,18 +26,22 @@ const { data: projects } = await useAsyncData('all-projects', () => $fetch('/api
   <div class="container mx-auto pt-[147px] max-md:pt-[70px] pb-30 max-md:pb-16 max-md:px-4">
     <NuxtLink
       to="/"
-      class="font-mulish text-[#999999] text-[24px]/none max-md:text-[14px]/none font-semibold flex items-center gap-4 max-md:gap-2 mb-15 max-md:mb-8"
+      class="group font-mulish text-[#999999] text-[24px]/none max-md:text-[14px]/none font-semibold flex items-center gap-4 max-md:gap-2 mb-15 max-md:mb-8 transition-colors duration-200 hover:text-[#2A2A2A]"
     >
-      <icons-arrow-left />
+      <span class="inline-flex transition-transform duration-300 ease-out group-hover:-translate-x-[3px]">
+        <icons-arrow-left />
+      </span>
       Back to home
     </NuxtLink>
 
     <h1
+      v-reveal
       class="font-afacad font-bold text-[#2A2A2A] text-[32px]/none max-md:text-[22px]/none flex items-center gap-4"
     >
       <icons-bag /> Completed Projects
     </h1>
     <p
+      v-reveal="{ delay: 80 }"
       class="font-mulish text-[#999999] text-[18px]/[28px] max-md:text-[13px]/[20px] font-semibold mt-4"
     >
       A few projects I've helped turn from ideas into actual products. Some are
@@ -46,6 +50,7 @@ const { data: projects } = await useAsyncData('all-projects', () => $fetch('/api
     </p>
 
     <div
+      v-reveal="{ stagger: 90 }"
       class="grid grid-cols-2 gap-x-20 gap-y-30 mt-12 max-md:grid-cols-1 max-md:gap-y-12"
     >
       <project-card

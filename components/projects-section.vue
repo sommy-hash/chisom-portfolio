@@ -18,7 +18,10 @@ const filtered = computed(() => {
   <div>
     <NuxtImg src="/other-patterns.png" alt="" format="webp" loading="lazy" class="w-full" />
     <div class="container mx-auto pt-[124px] pb-30 max-md:pt-12 max-md:pb-16 max-md:px-4">
-      <div class="flex items-center justify-between max-md:flex-col max-md:items-start max-md:gap-4">
+      <div
+        v-reveal
+        class="flex items-center justify-between max-md:flex-col max-md:items-start max-md:gap-4"
+      >
         <h2
           class="text-[#2A2A2A] font-afacad text-[32px] max-md:text-[22px] font-semibold flex items-center gap-4"
         >
@@ -26,7 +29,10 @@ const filtered = computed(() => {
         </h2>
         <project-tabs v-model="activeTab" />
       </div>
-      <div class="grid grid-cols-2 gap-x-20 gap-y-30 mt-12 max-md:grid-cols-1 max-md:gap-y-12 max-md:mt-8">
+      <div
+        v-reveal="{ stagger: 90 }"
+        class="grid grid-cols-2 gap-x-20 gap-y-30 mt-12 max-md:grid-cols-1 max-md:gap-y-12 max-md:mt-8"
+      >
         <project-card
           v-for="project in filtered"
           :key="project.id"
@@ -37,10 +43,10 @@ const filtered = computed(() => {
           :href="project.href"
         />
       </div>
-      <div class="flex justify-center mt-24 max-md:mt-12">
+      <div v-reveal class="flex justify-center mt-24 max-md:mt-12">
         <NuxtLink
           to="/projects"
-          class="p-[2px] bg-[#F5F5F5] rounded-full text-[#2A2A2A] text-2xl/[30px] max-md:text-base/none font-mulish font-bold"
+          class="group p-[2px] bg-[#F5F5F5] rounded-full text-[#2A2A2A] text-2xl/[30px] max-md:text-base/none font-mulish font-bold transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.98]"
         >
           <div
             class="rounded-[100px] bg-[#F5F5F5] px-8 py-6 max-md:px-6 max-md:py-4 flex items-center gap-4"

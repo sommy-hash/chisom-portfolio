@@ -39,13 +39,14 @@ watchEffect(() => {
     <NuxtImg src="/other-patterns.png" alt="" format="webp" loading="lazy" class="w-full" />
     <div class="container mx-auto pt-[124px] pb-30 max-md:pt-12 max-md:pb-16 max-md:px-4">
       <h2
+        v-reveal
         class="text-[#2A2A2A] font-afacad text-[32px] max-md:text-[22px] font-semibold flex items-center gap-4"
       >
         <icons-faq />
         FAQs
       </h2>
 
-      <div class="mt-20 max-md:mt-10 max-w-[912px] mx-auto space-y-2">
+      <div v-reveal="{ stagger: 70 }" class="mt-20 max-md:mt-10 max-w-[912px] mx-auto space-y-2">
         <div v-for="faq in faqs" :key="faq.id">
           <button
             class="w-full flex items-center justify-between py-8 max-md:py-5 text-left px-4"
