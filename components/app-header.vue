@@ -107,12 +107,14 @@ onBeforeUnmount(() => {
               >
                 {{ link.label }}
               </NuxtLink>
-              <Motion
-                v-if="isActive(link.to)"
-                layout-id="nav-indicator"
-                :initial="false"
-                class="absolute bottom-0 left-1/2 -translate-x-1/2 w-7 h-[6px] bg-[#2A2A2A] rounded-full"
-              />
+              <ClientOnly>
+                <Motion
+                  v-if="isActive(link.to)"
+                  layout-id="nav-indicator"
+                  :initial="false"
+                  class="absolute bottom-0 left-1/2 -translate-x-1/2 w-7 h-[6px] bg-[#2A2A2A] rounded-full"
+                />
+              </ClientOnly>
             </li>
           </ul>
         </nav>
