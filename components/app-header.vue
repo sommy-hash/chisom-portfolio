@@ -2,7 +2,10 @@
 import { Motion } from "motion-v";
 
 const route = useRoute();
+const router = useRouter();
 const isMenuOpen = ref(false);
+
+const { data: hero } = await useAsyncData('hero', () => $fetch('/api/hero'));
 
 const links = [
   { label: "Home", to: "/" },
@@ -13,23 +16,29 @@ const links = [
 const isActive = (to) =>
   to === "/" ? route.path === "/" : route.path.startsWith(to);
 
-watch(() => route.path, () => { isMenuOpen.value = false; });
+// Close menu first, then navigate after the overlay is removed from the DOM.
+// Decoupling these prevents the fixed-inset teardown from racing with the
+// page-enter CSS transition, which left the page content stuck at opacity: 0.
+const handleMobileNavClick = (to) => {
+  isMenuOpen.value = false;
+  nextTick(() => router.push(to));
+};
 </script>
 
 <template>
   <section>
-    <img src="/hero.png" class="w-full" />
+    <NuxtImg src="/hero.png" alt="" format="webp" class="w-full" />
     <div class="container mx-auto mt-[140px] max-md:mt-6 max-md:px-4">
       <header class="flex justify-between items-center">
 
         <div class="flex gap-6 items-center">
           <div class="size-[100px] max-md:size-[56px] rounded-[8px] overflow-hidden">
-            <img src="/chisom.jpg" class="w-full h-full object-cover" />
+            <img src="/chisom.jpg" alt="Chisom Chukwuemeka-Eke" class="w-full h-full object-cover" />
           </div>
           <div class="space-y-2 max-md:space-y-0.5 font-mulish">
-            <h1 class="text-[#2A2A2A] text-[28px]/[35px] max-md:text-[16px]/[22px] font-bold">
+            <p class="text-[#2A2A2A] text-[28px]/[35px] max-md:text-[16px]/[22px] font-bold">
               Chisom Chukwuemeka-Eke
-            </h1>
+            </p>
             <p class="text-[#999999] text-2xl/[30px] max-md:text-sm/[18px] font-bold">
               Product Designer
             </p>
@@ -71,7 +80,7 @@ watch(() => route.path, () => { isMenuOpen.value = false; });
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div class="size-9 rounded-[6px] overflow-hidden flex-none">
-                <img src="/chisom.jpg" class="w-full h-full object-cover" />
+                <img src="/chisom.jpg" alt="Chisom Chukwuemeka-Eke" class="w-full h-full object-cover" />
               </div>
               <span class="font-mulish font-bold text-[13px]/none text-[#2A2A2A]">
                 Chisom Chukwuemeka-Eke
@@ -84,27 +93,26 @@ watch(() => route.path, () => { isMenuOpen.value = false; });
 
           <!-- Links -->
           <nav class="flex-1 flex flex-col justify-center">
-            <NuxtLink
+            <button
               v-for="(link, i) in links"
               :key="link.to"
-              :to="link.to"
-              class="menu-link font-afacad font-bold text-[52px]/[64px] block"
+              class="menu-link font-afacad font-bold text-[52px]/[64px] text-left"
               :class="isActive(link.to) ? 'text-[#2A2A2A]' : 'text-[#CCCCCC]'"
               :style="{ '--i': i }"
-              @click="isMenuOpen = false"
+              @click="handleMobileNavClick(link.to)"
             >
               {{ link.label }}
-            </NuxtLink>
+            </button>
           </nav>
 
           <!-- Footer -->
           <div class="menu-footer">
             <dashed-divider class="mb-5" />
             <a
-              href="mailto:sommyeke@gmail.com"
+              :href="`mailto:${hero?.email}`"
               class="font-mulish font-semibold text-[13px]/none text-[#999999]"
             >
-              sommyeke@gmail.com
+              {{ hero?.email }}
             </a>
           </div>
         </div>

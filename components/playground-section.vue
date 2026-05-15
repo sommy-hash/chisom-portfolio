@@ -1,30 +1,15 @@
-<script setup>
-import { Motion } from "motion-v";
+<script setup lang="ts">
+import { Motion } from 'motion-v'
 
-const containerRef = ref(null);
+const containerRef = ref(null)
 
-const images = [
-  "/playground/invite.png",
-  "/playground/triply.png",
-  "/playground/car-booking.png",
-  "/playground/nexo-home.png",
-  "/playground/booking.png",
-  "/playground/delivery.png",
-  "/playground/lyst.png",
-  "/playground/fuel.png",
-  "/playground/car.png",
-  "/playground/nexo-cards.png",
-  "/playground/nexo-onboarding.png",
-  "/playground/next-onboarding-light.png",
-  "/playground/subscription.png",
-  "/playground/wakajeje.png",
-];
+const { data: images } = await useAsyncData('playground-preview', () => $fetch('/api/playground'))
 </script>
 
 <template>
   <section>
     <div>
-      <img src="/other-patterns.png" class="w-full" />
+      <NuxtImg src="/other-patterns.png" alt="" format="webp" loading="lazy" class="w-full" />
       <div class="container mx-auto pt-[124px] pb-30 max-md:pt-12 max-md:pb-16 max-md:px-4">
         <div class="flex items-center justify-between max-md:flex-col max-md:items-start max-md:gap-3">
           <h2
@@ -50,11 +35,12 @@ const images = [
             >
               <div
                 v-for="img in images"
-                :key="img"
+                :key="img.id"
                 class="flex-none w-[370px] max-md:w-[260px] rounded-[20px] overflow-hidden select-none"
               >
                 <img
-                  :src="img"
+                  :src="img.src"
+                  :alt="img.label"
                   class="w-full h-full object-cover pointer-events-none"
                   draggable="false"
                 />

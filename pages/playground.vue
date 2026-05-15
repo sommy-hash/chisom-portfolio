@@ -1,22 +1,25 @@
-<script setup>
-definePageMeta({ layout: "inner" });
+<script setup lang="ts">
+definePageMeta({ layout: 'inner' })
 
-const images = [
-  { src: "/playground/subscription.png", label: "Subscription details" },
-  { src: "/playground/car.png", label: "Car condition overview" },
-  { src: "/playground/invite.png", label: "Invite & Earn" },
-  { src: "/playground/triply.png", label: "Triply home screen" },
-  { src: "/playground/car-booking.png", label: "Car booking" },
-  { src: "/playground/nexo-home.png", label: "Nexo home" },
-  { src: "/playground/booking.png", label: "Booking" },
-  { src: "/playground/delivery.png", label: "Delivery" },
-  { src: "/playground/lyst.png", label: "Lyst" },
-  { src: "/playground/fuel.png", label: "Fuel" },
-  { src: "/playground/nexo-cards.png", label: "Nexo cards" },
-  { src: "/playground/nexo-onboarding.png", label: "Nexo onboarding" },
-  { src: "/playground/next-onboarding-light.png", label: "Onboarding light" },
-  { src: "/playground/wakajeje.png", label: "WakaJeje" },
-];
+useSeoMeta({
+  title: 'UI Playground — Chisom Chukwuemeka-Eke',
+  description: 'Visual experiments, UI explorations, and interface concepts from Chisom Chukwuemeka-Eke\'s design practice.',
+  ogTitle: 'UI Playground — Chisom Chukwuemeka-Eke',
+  ogDescription: 'Visual experiments, UI explorations, and interface concepts from Chisom\'s design practice.',
+  ogImage: 'https://chisomce.com/chisom.jpg',
+  ogUrl: 'https://chisomce.com/playground',
+  ogType: 'website',
+  twitterCard: 'summary_large_image',
+  twitterTitle: 'UI Playground — Chisom Chukwuemeka-Eke',
+  twitterDescription: 'Visual experiments and UI explorations.',
+  twitterImage: 'https://chisomce.com/chisom.jpg',
+})
+
+useHead({
+  link: [{ rel: 'canonical', href: 'https://chisomce.com/playground' }],
+})
+
+const { data: images } = await useAsyncData('all-playground', () => $fetch('/api/playground'))
 </script>
 
 <template>
@@ -44,9 +47,9 @@ const images = [
     <div
       class="grid grid-cols-2 gap-x-6 gap-y-10 max-md:gap-y-6 mt-15 max-md:mt-8 max-md:grid-cols-1"
     >
-      <div v-for="img in images" :key="img.src">
+      <div v-for="img in images" :key="img.id">
         <div class="rounded-[20px] overflow-hidden">
-          <img :src="img.src" class="w-full object-cover" draggable="false" />
+          <img :src="img.src" :alt="img.label" class="w-full object-cover" draggable="false" />
         </div>
         <div class="mt-6 max-md:mt-3 flex items-center justify-between">
           <span

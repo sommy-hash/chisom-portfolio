@@ -1,58 +1,22 @@
-<script setup>
-const activeTab = ref("All");
+<script setup lang="ts">
+const activeTab = ref('All')
 
-const projects = [
-  {
-    image: "/projects/konectgate.png",
-    name: "Konectgate",
-    tags: ["Web App", "Website"],
-    categories: ["apps", "websites"],
-    description:
-      "As the founding designer at Konectgate, I led the design of the open banking ecosystem, across web apps, developer tools, and internal admin platforms.",
-    href: "#",
-  },
-  {
-    image: "/projects/resolve.png",
-    name: "Revolve",
-    tags: ["Website"],
-    categories: ["websites"],
-    description:
-      "I led the redesign of the cross-border payment platform to improve conversion and clearly communicate the product's value and business objectives.",
-    href: "#",
-  },
-  {
-    image: "/projects/dubby.png",
-    name: "Dubby Educators",
-    tags: ["Website"],
-    categories: ["websites"],
-    description:
-      "Designed the website for Dubby Educators, crafting a structured digital presence for an academy offering educational programs and learning opportunities.",
-    href: "#",
-  },
-  {
-    image: "/projects/rambini.png",
-    name: "Rambini",
-    tags: ["Mobile App"],
-    categories: ["apps"],
-    description:
-      "I designed Rambini, a Tinder-style food delivery app that allows users to discover meals through swipe-based interactions, making food selection more engaging.",
-    href: "#",
-  },
-];
+const { data: allProjects } = await useAsyncData('featured-projects', () =>
+  $fetch('/api/projects', { query: { featured: 'true' } })
+)
 
 const filtered = computed(() => {
-  if (activeTab.value === "All") return projects;
-  if (activeTab.value === "Apps")
-    return projects.filter((p) => p.categories.includes("apps"));
-  if (activeTab.value === "Websites")
-    return projects.filter((p) => p.categories.includes("websites"));
-  return projects;
-});
+  const projects = allProjects.value ?? []
+  if (activeTab.value === 'All') return projects
+  if (activeTab.value === 'Apps') return projects.filter((p) => p.categories.includes('apps'))
+  if (activeTab.value === 'Websites') return projects.filter((p) => p.categories.includes('websites'))
+  return projects
+})
 </script>
 
 <template>
   <div>
-    <img src="/other-patterns.png" class="w-full" />
+    <NuxtImg src="/other-patterns.png" alt="" format="webp" loading="lazy" class="w-full" />
     <div class="container mx-auto pt-[124px] pb-30 max-md:pt-12 max-md:pb-16 max-md:px-4">
       <div class="flex items-center justify-between max-md:flex-col max-md:items-start max-md:gap-4">
         <h2
@@ -65,7 +29,7 @@ const filtered = computed(() => {
       <div class="grid grid-cols-2 gap-x-20 gap-y-30 mt-12 max-md:grid-cols-1 max-md:gap-y-12 max-md:mt-8">
         <project-card
           v-for="project in filtered"
-          :key="project.name"
+          :key="project.id"
           :image="project.image"
           :name="project.name"
           :tags="project.tags"

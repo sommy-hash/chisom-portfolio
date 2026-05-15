@@ -1,54 +1,38 @@
-<script setup>
-import IconsSms from "~/components/icons/sms.vue";
-import IconsLinkedin from "~/components/icons/linkedin.vue";
-import IconsX from "~/components/icons/x.vue";
-import IconsBehance from "~/components/icons/behance.vue";
-import IconsDocument from "~/components/icons/document.vue";
-import IconsArrowUp from "~/components/icons/arrow-up.vue";
-import { markRaw } from "vue";
+<script setup lang="ts">
+import IconsSms from '~/components/icons/sms.vue'
+import IconsLinkedin from '~/components/icons/linkedin.vue'
+import IconsX from '~/components/icons/x.vue'
+import IconsBehance from '~/components/icons/behance.vue'
+import IconsDocument from '~/components/icons/document.vue'
+import { markRaw } from 'vue'
 
-const contacts = [
-  {
-    icon: markRaw(IconsSms),
-    label: "Email",
-    value: "sommyeke@gmail.com",
-    href: "mailto:sommyeke@gmail.com",
-    external: false,
-    download: false,
-  },
-  {
-    icon: markRaw(IconsLinkedin),
-    label: "LinkedIn",
-    value: "linkedin.com/in/chisom-chukwuemeka-eke/",
-    href: "https://linkedin.com/in/chisom-chukwuemeka-eke/",
-    external: true,
-    download: false,
-  },
-  {
-    icon: markRaw(IconsX),
-    label: "Twitter/X",
-    value: "@_nanasommy_",
-    href: "https://x.com/_nanasommy_",
-    external: true,
-    download: false,
-  },
-  {
-    icon: markRaw(IconsBehance),
-    label: "Behance",
-    value: "behance.net/chisomeke",
-    href: "https://behance.net/chisomeke",
-    external: true,
-    download: false,
-  },
-  {
-    icon: markRaw(IconsDocument),
-    label: "Resume",
-    value: "Download PDF",
-    href: "/resume.pdf",
-    external: false,
-    download: true,
-  },
-];
+useSeoMeta({
+  title: 'Contact — Chisom Chukwuemeka-Eke',
+  description: 'Get in touch with Chisom Chukwuemeka-Eke. Open to freelance, contract, and full-time product design opportunities.',
+  ogTitle: 'Contact Chisom Chukwuemeka-Eke — Product Designer',
+  ogDescription: 'Open to freelance, contract, and full-time product design opportunities. Reach out via email, LinkedIn, or book a call.',
+  ogImage: 'https://chisomce.com/chisom.jpg',
+  ogUrl: 'https://chisomce.com/contact',
+  ogType: 'website',
+  twitterCard: 'summary_large_image',
+  twitterTitle: 'Contact Chisom Chukwuemeka-Eke — Product Designer',
+  twitterDescription: 'Open to freelance, contract, and full-time product design opportunities.',
+  twitterImage: 'https://chisomce.com/chisom.jpg',
+})
+
+useHead({
+  link: [{ rel: 'canonical', href: 'https://chisomce.com/contact' }],
+})
+
+const { data: links } = await useAsyncData('contact-links', () => $fetch('/api/contact'))
+
+const iconMap = {
+  sms: markRaw(IconsSms),
+  linkedin: markRaw(IconsLinkedin),
+  x: markRaw(IconsX),
+  behance: markRaw(IconsBehance),
+  document: markRaw(IconsDocument),
+}
 </script>
 
 <template>
@@ -76,9 +60,9 @@ const contacts = [
       </h2>
 
       <div class="max-w-[912px] mx-auto space-y-2">
-        <div v-for="item in contacts" :key="item.label" class="pt-8 max-md:pt-5">
+        <div v-for="item in links" :key="item.id" class="pt-8 max-md:pt-5">
           <div class="flex items-center gap-4 mb-4">
-            <component :is="item.icon" />
+            <component :is="iconMap[item.iconName as keyof typeof iconMap]" />
             <span class="font-afacad font-bold text-[#2A2A2A] text-[32px]/none max-md:text-[20px]/none">
               {{ item.label }}
             </span>
@@ -87,6 +71,7 @@ const contacts = [
             <a
               :href="item.href"
               :target="item.external ? '_blank' : undefined"
+              :rel="item.external ? 'noopener noreferrer' : undefined"
               :download="item.download ? '' : undefined"
               class="font-mulish text-[#999999] text-[26px]/[33px] max-md:text-[14px]/[20px] font-semibold hover:text-[#2A2A2A] transition-colors break-all"
             >

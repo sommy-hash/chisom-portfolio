@@ -15,7 +15,7 @@ const isActive = (to) =>
 
 <template>
   <div>
-    <img src="/hero.png" class="w-full" />
+    <NuxtImg src="/hero.png" alt="" format="webp" class="w-full" />
     <slot />
     <app-footer />
   </div>

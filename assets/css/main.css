@@ -6,6 +6,13 @@
   --font-mulish: 'Mulish', sans-serif;
   --font-afacad: 'Afacad', sans-serif;
   --font-ibm-plex-mono: 'IBM Plex Mono', monospace;
+
+  /* Admin palette — muted raised from #999999 (2.85:1) to #767676 (4.54:1 on white, WCAG AA) */
+  --color-admin-ink: #2A2A2A;
+  --color-admin-muted: #767676;
+  --color-admin-dim: #666666;
+  --color-admin-surface: #F5F5F5;
+  --color-admin-border: #E5E5E5;
 }
 
 @layer utilities {
@@ -24,6 +31,22 @@
     color: unset;
     color-scheme: unset;
   }
+}
+
+/* Prevent iOS auto-zoom on input focus (requires font-size ≥ 16px) */
+@media screen and (max-width: 767px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* Drag-and-drop ghost placeholder */
+.drag-ghost {
+  opacity: 0.35;
+  background: var(--color-admin-surface);
+  border-radius: 0.5rem;
 }
 
 /* Page transitions — pure CSS fade, no JS hooks */

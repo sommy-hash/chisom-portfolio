@@ -1,21 +1,13 @@
-<script setup>
-const services = [
-  {
-    title: "Mobile & Web Apps",
-    description:
-      "End-to-end product design covering user flows, information architecture, and high-fidelity interfaces with clarity, usability, and smooth development prioritized.",
-  },
-  {
-    title: "Websites & Landing Pages",
-    description:
-      "Structured, conversion-focused designs with clear hierarchy and detailed prototypes that define how the final experience should look and perform.",
-  },
-];
+<script setup lang="ts">
+const { data: services } = await useAsyncData('services', () => $fetch('/api/services'))
+const { data: siteConfig } = await useAsyncData('site-config', () => $fetch('/api/site-config'))
+
+const available = computed(() => siteConfig.value?.availableForWork ?? false)
 </script>
 
 <template>
   <section>
-    <img src="/other-patterns.png" class="w-full" />
+    <NuxtImg src="/other-patterns.png" alt="" format="webp" loading="lazy" class="w-full" />
     <div class="container mx-auto pt-[124px] pb-30 max-md:pt-12 max-md:pb-16 max-md:px-4">
       <div class="flex items-center justify-between max-md:flex-col max-md:items-start max-md:gap-2">
         <h2
@@ -23,15 +15,24 @@ const services = [
         >
           <icons-pen /> Design Services
         </h2>
-        <p class="font-afacad font-semibold text-[#00CF2D] text-[28px]/none max-md:text-[16px]/none">
+        <p
+          v-if="available"
+          class="font-afacad font-semibold text-[#00CF2D] text-[28px]/none max-md:text-[16px]/none"
+        >
           • Currently available to work!
+        </p>
+        <p
+          v-else
+          class="font-afacad font-semibold text-[#999999] text-[28px]/none max-md:text-[16px]/none"
+        >
+          • Not currently available
         </p>
       </div>
 
       <div class="grid grid-cols-2 gap-x-20 mt-16 max-md:grid-cols-1 max-md:gap-y-12 max-md:mt-8">
-        <div v-for="service in services" :key="service.title">
+        <div v-for="service in services" :key="service.id">
           <div class="h-[180px] rounded-[31px] overflow-hidden mb-[30px]">
-            <img src="/design.png" class="w-full h-full object-cover" />
+            <img :src="service.image" :alt="service.title" class="w-full h-full object-cover" />
           </div>
           <h3 class="font-afacad font-bold text-[#2A2A2A] text-[36px]/none max-md:text-[24px]/none">
             {{ service.title }}
@@ -41,11 +42,12 @@ const services = [
           >
             {{ service.description }}
           </p>
-          <button
-            class="mt-10 max-md:mt-6 font-mulish font-bold text-[#2A2A2A] text-[24px]/none max-md:text-[16px]/none bg-[#F5F5F5] rounded-full px-8 py-5 max-md:px-6 max-md:py-3"
+          <NuxtLink
+            to="/contact"
+            class="inline-block mt-10 max-md:mt-6 font-mulish font-bold text-[#2A2A2A] text-[24px]/none max-md:text-[16px]/none bg-[#F5F5F5] rounded-full px-8 py-5 max-md:px-6 max-md:py-3"
           >
             Book a call
-          </button>
+          </NuxtLink>
         </div>
       </div>
 
