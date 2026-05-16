@@ -57,32 +57,41 @@ watchEffect(() => {
             >
               {{ faq.question }}
             </span>
-            <Motion
-              :animate="{ rotate: open === faq.id ? 180 : 0 }"
-              :transition="{ duration: 0.2 }"
-              class="flex-none"
-            >
-              <UIcon name="i-lucide-chevron-down" class="size-4 text-[#999999]" />
-            </Motion>
+            <ClientOnly>
+              <Motion
+                :animate="{ rotate: open === faq.id ? 180 : 0 }"
+                :transition="{ duration: 0.2 }"
+                class="flex-none"
+              >
+                <UIcon name="i-lucide-chevron-down" class="size-4 text-[#999999]" />
+              </Motion>
+              <template #fallback>
+                <span class="flex-none">
+                  <UIcon name="i-lucide-chevron-down" class="size-4 text-[#999999]" />
+                </span>
+              </template>
+            </ClientOnly>
           </button>
 
-          <AnimatePresence>
-            <Motion
-              v-if="open === faq.id"
-              key="answer"
-              :initial="{ height: 0, opacity: 0 }"
-              :animate="{ height: 'auto', opacity: 1 }"
-              :exit="{ height: 0, opacity: 0 }"
-              :transition="{ duration: 0.25, ease: 'easeInOut' }"
-              class="overflow-hidden"
-            >
-              <p
-                class="font-mulish text-[#999999] text-[18px]/[28px] max-md:text-[13px]/[20px] font-semibold pb-8 max-md:pb-5"
+          <ClientOnly>
+            <AnimatePresence>
+              <Motion
+                v-if="open === faq.id"
+                key="answer"
+                :initial="{ height: 0, opacity: 0 }"
+                :animate="{ height: 'auto', opacity: 1 }"
+                :exit="{ height: 0, opacity: 0 }"
+                :transition="{ duration: 0.25, ease: 'easeInOut' }"
+                class="overflow-hidden"
               >
-                {{ faq.answer }}
-              </p>
-            </Motion>
-          </AnimatePresence>
+                <p
+                  class="font-mulish text-[#999999] text-[18px]/[28px] max-md:text-[13px]/[20px] font-semibold pb-8 max-md:pb-5"
+                >
+                  {{ faq.answer }}
+                </p>
+              </Motion>
+            </AnimatePresence>
+          </ClientOnly>
 
           <dashed-divider />
         </div>

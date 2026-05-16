@@ -33,25 +33,43 @@ const { data: images } = await useAsyncData('playground-preview', () => $fetch('
 
         <div v-reveal="{ delay: 120 }" class="bg-[#FAFAFA] rounded-[20px] py-8 mt-10">
           <div ref="containerRef" class="overflow-hidden px-8 max-md:px-4">
-            <Motion
-              drag="x"
-              :drag-constraints="containerRef"
-              :drag-transition="{ bounceStiffness: 300, bounceDamping: 30 }"
-              class="flex gap-6 cursor-grab active:cursor-grabbing w-max"
-            >
-              <div
-                v-for="img in images"
-                :key="img.id"
-                class="flex-none w-[370px] max-md:w-[260px] rounded-[20px] overflow-hidden select-none"
+            <ClientOnly>
+              <Motion
+                drag="x"
+                :drag-constraints="containerRef"
+                :drag-transition="{ bounceStiffness: 300, bounceDamping: 30 }"
+                class="flex gap-6 cursor-grab active:cursor-grabbing w-max"
               >
-                <img
-                  :src="img.src"
-                  :alt="img.label"
-                  class="w-full h-full object-cover pointer-events-none"
-                  draggable="false"
-                />
-              </div>
-            </Motion>
+                <div
+                  v-for="img in images"
+                  :key="img.id"
+                  class="flex-none w-[370px] max-md:w-[260px] rounded-[20px] overflow-hidden select-none"
+                >
+                  <img
+                    :src="img.src"
+                    :alt="img.label"
+                    class="w-full h-full object-cover pointer-events-none"
+                    draggable="false"
+                  />
+                </div>
+              </Motion>
+              <template #fallback>
+                <div class="flex gap-6 w-max">
+                  <div
+                    v-for="img in images"
+                    :key="img.id"
+                    class="flex-none w-[370px] max-md:w-[260px] rounded-[20px] overflow-hidden select-none"
+                  >
+                    <img
+                      :src="img.src"
+                      :alt="img.label"
+                      class="w-full h-full object-cover pointer-events-none"
+                      draggable="false"
+                    />
+                  </div>
+                </div>
+              </template>
+            </ClientOnly>
           </div>
         </div>
       </div>
