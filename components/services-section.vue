@@ -53,6 +53,8 @@ const available = computed(() => siteConfig.value?.availableForWork ?? false)
           </p>
           <NuxtLink
             to="/contact"
+            target="_blank"
+            rel="noopener"
             class="inline-block mt-10 max-md:mt-6 font-mulish font-bold text-[#2A2A2A] text-[24px]/none max-md:text-[16px]/none bg-[#F5F5F5] rounded-full px-8 py-5 max-md:px-6 max-md:py-3 transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.98]"
           >
             Book a call

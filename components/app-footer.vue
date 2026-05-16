@@ -24,6 +24,8 @@ const { data: hero } = await useCachedAsyncData('hero', () => $fetch('/api/hero'
           data-aos="fade-up"
           data-aos-delay="120"
           to="/contact"
+          target="_blank"
+          rel="noopener"
           class="group inline-flex items-center gap-3 font-afacad font-semibold text-[#999999] text-[24px]/[30px] max-md:text-[15px]/[22px] mt-4 transition-colors duration-200 hover:text-[#2A2A2A]"
         >
           Book a call
