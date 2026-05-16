@@ -38,12 +38,13 @@ const iconMap = {
 <template>
   <div class="container mx-auto max-md:px-4">
     <div class="pt-40 pb-50 max-md:pt-10 max-md:pb-16">
-      <h1 v-reveal class="font-afacad text-[#2A2A2A] text-[48px]/[56px] max-md:text-[28px]/[36px] font-bold">
+      <h1 data-aos="fade-up" class="font-afacad text-[#2A2A2A] text-[48px]/[56px] max-md:text-[28px]/[36px] font-bold">
         Still Here?<br />
         We should probably talk.
       </h1>
       <p
-        v-reveal="{ delay: 120 }"
+        data-aos="fade-up"
+        data-aos-delay="120"
         class="mt-6 font-mulish text-[#999999] text-[20px]/[30px] max-md:text-[14px]/[22px] font-semibold max-w-[1260px]"
       >
         I'm open to freelance, contract, and full-time opportunities. Whether
@@ -55,14 +56,14 @@ const iconMap = {
 
     <div class="mt-24 max-md:mt-8">
       <h2
-        v-reveal
+        data-aos="fade-up"
         class="font-afacad font-semibold text-[#2A2A2A] text-[32px]/none max-md:text-[20px]/none mb-16 max-md:mb-8"
       >
         Best Ways To Reach Me
       </h2>
 
-      <div v-reveal="{ stagger: 90 }" class="max-w-[912px] mx-auto space-y-2">
-        <div v-for="item in links" :key="item.id" class="pt-8 max-md:pt-5">
+      <div class="max-w-[912px] mx-auto space-y-2">
+        <div v-for="(item, i) in links" :key="item.id" data-aos="fade-up" :data-aos-delay="i * 90" class="pt-8 max-md:pt-5">
           <div class="flex items-center gap-4 mb-4">
             <component :is="iconMap[item.iconName as keyof typeof iconMap]" />
             <span class="font-afacad font-bold text-[#2A2A2A] text-[32px]/none max-md:text-[20px]/none">

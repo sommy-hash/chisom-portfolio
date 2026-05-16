@@ -1,6 +1,4 @@
 <script setup>
-import { Motion } from 'motion-v'
-
 const tabs = ['All', 'Apps', 'Websites']
 const active = defineModel({ default: 'All' })
 </script>
@@ -11,10 +9,8 @@ const active = defineModel({ default: 'All' })
       <span :class="active === tab ? 'text-[#2A2A2A]' : 'text-[#999999]'">
         {{ tab }}
       </span>
-      <Motion
+      <span
         v-if="active === tab"
-        layout-id="projects-tab-indicator"
-        :initial="false"
         class="absolute bottom-0 left-1/2 -translate-x-1/2 w-7 h-[6px] bg-[#2A2A2A] rounded-full"
       />
     </li>

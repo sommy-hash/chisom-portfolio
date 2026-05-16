@@ -17,11 +17,12 @@ const { data: hero } = await useAsyncData('hero', () => $fetch('/api/hero'))
       </div>
 
       <div class="text-center">
-        <h2 v-reveal class="font-afacad font-bold text-[#2A2A2A] text-[36px]/[48px] max-md:text-[22px]/[30px]">
+        <h2 data-aos="fade-up" class="font-afacad font-bold text-[#2A2A2A] text-[36px]/[48px] max-md:text-[22px]/[30px]">
           Have A Product In Mind? Let's Make It Feel Effortless To Use.
         </h2>
         <NuxtLink
-          v-reveal="{ delay: 120 }"
+          data-aos="fade-up"
+          data-aos-delay="120"
           to="/contact"
           class="group inline-flex items-center gap-3 font-afacad font-semibold text-[#999999] text-[24px]/[30px] max-md:text-[15px]/[22px] mt-4 transition-colors duration-200 hover:text-[#2A2A2A]"
         >

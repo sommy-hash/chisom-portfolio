@@ -1,8 +1,4 @@
 <script setup lang="ts">
-import { Motion } from 'motion-v'
-
-const containerRef = ref(null)
-
 const { data: images } = await useAsyncData('playground-preview', () => $fetch('/api/playground'))
 </script>
 
@@ -12,7 +8,7 @@ const { data: images } = await useAsyncData('playground-preview', () => $fetch('
       <NuxtImg src="/other-patterns.png" alt="" format="webp" loading="lazy" class="w-full" />
       <div class="container mx-auto pt-[124px] pb-30 max-md:pt-12 max-md:pb-16 max-md:px-4">
         <div
-          v-reveal
+          data-aos="fade-up"
           class="flex items-center justify-between max-md:flex-col max-md:items-start max-md:gap-3"
         >
           <h2
@@ -31,48 +27,35 @@ const { data: images } = await useAsyncData('playground-preview', () => $fetch('
           </nuxt-link>
         </div>
 
-        <div v-reveal="{ delay: 120 }" class="bg-[#FAFAFA] rounded-[20px] py-8 mt-10">
-          <div ref="containerRef" class="overflow-hidden px-8 max-md:px-4">
-            <ClientOnly>
-              <Motion
-                drag="x"
-                :drag-constraints="containerRef"
-                :drag-transition="{ bounceStiffness: 300, bounceDamping: 30 }"
-                class="flex gap-6 cursor-grab active:cursor-grabbing w-max"
+        <div data-aos="fade-up" data-aos-delay="120" class="bg-[#FAFAFA] rounded-[20px] py-8 mt-10">
+          <div class="overflow-x-auto overflow-y-hidden px-8 max-md:px-4 playground-scroll">
+            <div class="flex gap-6 w-max">
+              <div
+                v-for="img in images"
+                :key="img.id"
+                class="flex-none w-[370px] max-md:w-[260px] rounded-[20px] overflow-hidden select-none"
               >
-                <div
-                  v-for="img in images"
-                  :key="img.id"
-                  class="flex-none w-[370px] max-md:w-[260px] rounded-[20px] overflow-hidden select-none"
-                >
-                  <img
-                    :src="img.src"
-                    :alt="img.label"
-                    class="w-full h-full object-cover pointer-events-none"
-                    draggable="false"
-                  />
-                </div>
-              </Motion>
-              <template #fallback>
-                <div class="flex gap-6 w-max">
-                  <div
-                    v-for="img in images"
-                    :key="img.id"
-                    class="flex-none w-[370px] max-md:w-[260px] rounded-[20px] overflow-hidden select-none"
-                  >
-                    <img
-                      :src="img.src"
-                      :alt="img.label"
-                      class="w-full h-full object-cover pointer-events-none"
-                      draggable="false"
-                    />
-                  </div>
-                </div>
-              </template>
-            </ClientOnly>
+                <img
+                  :src="img.src"
+                  :alt="img.label"
+                  class="w-full h-full object-cover pointer-events-none"
+                  draggable="false"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 </template>
+
+<style scoped>
+.playground-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.playground-scroll::-webkit-scrollbar {
+  display: none;
+}
+</style>

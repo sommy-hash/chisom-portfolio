@@ -19,7 +19,7 @@ const filtered = computed(() => {
     <NuxtImg src="/other-patterns.png" alt="" format="webp" loading="lazy" class="w-full" />
     <div class="container mx-auto pt-[124px] pb-30 max-md:pt-12 max-md:pb-16 max-md:px-4">
       <div
-        v-reveal
+        data-aos="fade-up"
         class="flex items-center justify-between max-md:flex-col max-md:items-start max-md:gap-4"
       >
         <h2
@@ -30,20 +30,21 @@ const filtered = computed(() => {
         <project-tabs v-model="activeTab" />
       </div>
       <div
-        v-reveal="{ stagger: 90 }"
         class="grid grid-cols-2 gap-x-20 gap-y-30 mt-12 max-md:grid-cols-1 max-md:gap-y-12 max-md:mt-8"
       >
         <project-card
-          v-for="project in filtered"
+          v-for="(project, i) in filtered"
           :key="project.id"
           :image="project.image"
           :name="project.name"
           :tags="project.tags"
           :description="project.description"
           :href="project.href"
+          data-aos="fade-up"
+          :data-aos-delay="i * 90"
         />
       </div>
-      <div v-reveal class="flex justify-center mt-24 max-md:mt-12">
+      <div data-aos="fade-up" class="flex justify-center mt-24 max-md:mt-12">
         <NuxtLink
           to="/projects"
           class="group p-[2px] bg-[#F5F5F5] rounded-full text-[#2A2A2A] text-2xl/[30px] max-md:text-base/none font-mulish font-bold transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.98]"

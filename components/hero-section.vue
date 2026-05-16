@@ -5,18 +5,20 @@ const { data: hero } = await useAsyncData('hero', () => $fetch('/api/hero'))
 <template>
   <div v-if="hero" class="container mx-auto pt-24 pb-50 max-md:pt-10 max-md:pb-16 max-md:px-4">
     <div>
-      <h1 v-reveal class="text-[#2A2A2A] text-[48px]/[64px] max-md:text-[28px]/[36px] font-bold font-afacad whitespace-pre-line">
+      <h1 data-aos="fade-up" class="text-[#2A2A2A] text-[48px]/[64px] max-md:text-[28px]/[36px] font-bold font-afacad whitespace-pre-line">
         {{ hero.headline }}
       </h1>
       <!-- eslint-disable-next-line vue/no-v-html -->
       <p
-        v-reveal="{ delay: 120 }"
+        data-aos="fade-up"
+        data-aos-delay="120"
         class="mt-7 max-md:mt-4 text-[#999999] text-[26px]/[33px] max-md:text-[15px]/[22px] font-semibold font-mulish"
         v-html="hero.subheadline"
       />
     </div>
     <div
-      v-reveal="{ delay: 220 }"
+      data-aos="fade-up"
+      data-aos-delay="220"
       class="font-mlish text-2xl/none max-md:text-base/none font-bold mt-18 max-md:mt-8 flex items-center gap-4 max-md:flex-col max-md:items-stretch"
     >
       <a

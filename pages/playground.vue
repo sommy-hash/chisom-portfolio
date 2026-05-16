@@ -35,13 +35,14 @@ const { data: images } = await useAsyncData('all-playground', () => $fetch('/api
     </NuxtLink>
 
     <h1
-      v-reveal
+      data-aos="fade-up"
       class="font-afacad font-bold text-[#2A2A2A] text-[32px]/none max-md:text-[22px]/none flex items-center gap-4"
     >
       <icons-star /> UI Playground
     </h1>
     <p
-      v-reveal="{ delay: 80 }"
+      data-aos="fade-up"
+      data-aos-delay="80"
       class="font-mulish text-[#999999] text-[18px]/[28px] max-md:text-[13px]/[20px] font-semibold mt-4 max-w-[640px]"
     >
       A space for visual experiments, unfinished thoughts, and interfaces
@@ -49,10 +50,9 @@ const { data: images } = await useAsyncData('all-playground', () => $fetch('/api
     </p>
 
     <div
-      v-reveal="{ stagger: 80 }"
       class="grid grid-cols-2 gap-x-6 gap-y-10 max-md:gap-y-6 mt-15 max-md:mt-8 max-md:grid-cols-1"
     >
-      <div v-for="img in images" :key="img.id" class="group">
+      <div v-for="(img, i) in images" :key="img.id" data-aos="fade-up" :data-aos-delay="i * 80" class="group">
         <div class="rounded-[20px] overflow-hidden">
           <img
             :src="img.src"

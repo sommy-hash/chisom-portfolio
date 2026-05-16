@@ -10,7 +10,7 @@ const available = computed(() => siteConfig.value?.availableForWork ?? false)
     <NuxtImg src="/other-patterns.png" alt="" format="webp" loading="lazy" class="w-full" />
     <div class="container mx-auto pt-[124px] pb-30 max-md:pt-12 max-md:pb-16 max-md:px-4">
       <div
-        v-reveal
+        data-aos="fade-up"
         class="flex items-center justify-between max-md:flex-col max-md:items-start max-md:gap-2"
       >
         <h2
@@ -33,10 +33,9 @@ const available = computed(() => siteConfig.value?.availableForWork ?? false)
       </div>
 
       <div
-        v-reveal="{ stagger: 100 }"
         class="grid grid-cols-2 gap-x-20 mt-16 max-md:grid-cols-1 max-md:gap-y-12 max-md:mt-8"
       >
-        <div v-for="service in services" :key="service.id" class="group">
+        <div v-for="(service, i) in services" :key="service.id" data-aos="fade-up" :data-aos-delay="i * 100" class="group">
           <div class="h-[180px] rounded-[31px] overflow-hidden mb-[30px]">
             <img
               :src="service.image"
@@ -62,7 +61,7 @@ const available = computed(() => siteConfig.value?.availableForWork ?? false)
       </div>
 
       <p
-        v-reveal
+        data-aos="fade-up"
         class="mt-20 max-md:mt-10 text-center font-mulish text-[#999999] text-[26px]/none max-md:text-[14px]/none font-semibold flex items-center justify-center gap-2 flex-wrap"
       >
         <icons-warning />

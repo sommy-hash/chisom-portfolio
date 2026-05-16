@@ -10,15 +10,15 @@ const right = computed(() => (reviews.value ?? []).filter((r) => r.col === 'righ
     <NuxtImg src="/other-patterns.png" alt="" format="webp" loading="lazy" class="w-full" />
     <div class="container mx-auto pt-[124px] pb-38 max-md:pt-12 max-md:pb-16 max-md:px-4">
       <h2
-        v-reveal
+        data-aos="fade-up"
         class="text-[#2A2A2A] font-afacad text-[32px] max-md:text-[22px] font-semibold flex items-center gap-4"
       >
         <icons-medal /> Client Reviews
       </h2>
 
       <div class="grid grid-cols-2 gap-x-18 mt-16 max-md:grid-cols-1 max-md:mt-8">
-        <div v-reveal="{ stagger: 120 }">
-          <div v-for="review in left" :key="review.id" class="pb-10 mb-10">
+        <div>
+          <div v-for="(review, i) in left" :key="review.id" data-aos="fade-up" :data-aos-delay="i * 120" class="pb-10 mb-10">
             <!-- eslint-disable-next-line vue/no-v-html -->
             <p
               class="font-mulish text-[#2A2A2A] text-[28px]/[38px] max-md:text-[15px]/[24px] font-semibold"
@@ -44,8 +44,8 @@ const right = computed(() => (reviews.value ?? []).filter((r) => r.col === 'righ
           </div>
         </div>
 
-        <div v-reveal="{ stagger: 120 }">
-          <div v-for="review in right" :key="review.id" class="pb-10 mb-10">
+        <div>
+          <div v-for="(review, i) in right" :key="review.id" data-aos="fade-up" :data-aos-delay="i * 120" class="pb-10 mb-10">
             <!-- eslint-disable-next-line vue/no-v-html -->
             <p
               class="font-mulish text-[#2A2A2A] text-[28px]/[38px] max-md:text-[15px]/[24px] font-semibold"

@@ -23,29 +23,28 @@ const { data: about } = await useAsyncData('about', () => $fetch('/api/about'))
 <template>
   <div v-if="about">
     <div class="container mx-auto pt-10 pb-30 max-md:pb-16 max-md:px-4">
-      <p v-reveal class="font-ibm-plex-mono text-[#999999] text-[16px]/none mb-24 max-md:mb-10 max-md:text-[12px]/none">
+      <p data-aos="fade-up" class="font-ibm-plex-mono text-[#999999] text-[16px]/none mb-24 max-md:mb-10 max-md:text-[12px]/none">
         {{ about.statusText }}
       </p>
 
-      <h1 v-reveal="{ delay: 80 }" class="font-afacad text-[#2A2A2A] text-[48px]/[56px] max-md:text-[28px]/[36px] font-bold whitespace-pre-line">
+      <h1 data-aos="fade-up" data-aos-delay="80" class="font-afacad text-[#2A2A2A] text-[48px]/[56px] max-md:text-[28px]/[36px] font-bold whitespace-pre-line">
         {{ about.headline }}
       </h1>
 
       <div
-        v-reveal="{ stagger: 90 }"
         class="mt-7 space-y-6 font-mulish text-[#999999] text-[26px]/[33px] max-md:text-[14px]/[22px] font-semibold"
       >
         <!-- eslint-disable-next-line vue/no-v-html -->
-        <p v-for="(para, i) in about.paragraphs" :key="i" v-html="para" />
+        <p v-for="(para, i) in about.paragraphs" :key="i" v-html="para" data-aos="fade-up" :data-aos-delay="i * 90" />
       </div>
 
       <div class="mt-30 max-md:mt-14">
-        <h2 v-reveal class="font-afacad font-bold text-[#2A2A2A] text-[24px]/none max-md:text-[18px]/none mb-16 max-md:mb-8">
+        <h2 data-aos="fade-up" class="font-afacad font-bold text-[#2A2A2A] text-[24px]/none max-md:text-[18px]/none mb-16 max-md:mb-8">
           {{ about.sectionTitle }}
         </h2>
 
-        <div v-reveal="{ stagger: 60 }" class="max-w-[1001px] mx-auto space-y-2">
-          <div v-for="item in about.items" :key="item" class="">
+        <div class="max-w-[1001px] mx-auto space-y-2">
+          <div v-for="(item, i) in about.items" :key="item" data-aos="fade-up" :data-aos-delay="i * 60" class="">
             <div class="flex items-center gap-6 max-md:gap-3">
               <icons-arrow-right />
               <div
