@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { data: reviews } = await useAsyncData('reviews', () => $fetch('/api/reviews'))
+const { data: reviews } = await useCachedAsyncData('reviews', () => $fetch('/api/reviews'))
 
 const left = computed(() => (reviews.value ?? []).filter((r) => r.col === 'left'))
 const right = computed(() => (reviews.value ?? []).filter((r) => r.col === 'right'))

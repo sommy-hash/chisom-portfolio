@@ -19,7 +19,7 @@ useHead({
   link: [{ rel: 'canonical', href: 'https://chisomce.com/playground' }],
 })
 
-const { data: images } = await useAsyncData('all-playground', () => $fetch('/api/playground'))
+const { data: images } = await useCachedAsyncData('all-playground', () => $fetch('/api/playground'))
 </script>
 
 <template>

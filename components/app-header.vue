@@ -10,7 +10,7 @@ const overlayRef = ref(null);
 const burgerRef = ref(null);
 const closeRef = ref(null);
 
-const { data: hero } = await useAsyncData('hero', () => $fetch('/api/hero'));
+const { data: hero } = await useCachedAsyncData('hero', () => $fetch('/api/hero'));
 
 const links = [
   { label: "Home", to: "/" },
@@ -55,7 +55,9 @@ const onTransitionEnd = (e) => {
 };
 
 const handleMobileNavClick = (to) => {
-  // Close first; navigation rides on the close transition.
+  // Drop the blur + scroll-lock immediately so the new page isn't
+  // visible through them while the overlay still slides up.
+  setBodyLock(false);
   closeMenu();
   router.push(to);
 };

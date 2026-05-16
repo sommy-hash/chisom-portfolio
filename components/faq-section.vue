@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { data: faqs } = await useAsyncData('faqs', () => $fetch('/api/faqs'))
+const { data: faqs } = await useCachedAsyncData('faqs', () => $fetch('/api/faqs'))
 
 const open = ref<string | null>(null)
 

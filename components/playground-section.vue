@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { data: images } = await useAsyncData('playground-preview', () => $fetch('/api/playground'))
+const { data: images } = await useCachedAsyncData('playground-preview', () => $fetch('/api/playground'))
 </script>
 
 <template>

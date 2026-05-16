@@ -17,7 +17,7 @@ useHead({
   link: [{ rel: 'canonical', href: 'https://chisomce.com/about' }],
 })
 
-const { data: about } = await useAsyncData('about', () => $fetch('/api/about'))
+const { data: about } = await useCachedAsyncData('about', () => $fetch('/api/about'))
 </script>
 
 <template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-const { data: services } = await useAsyncData('services', () => $fetch('/api/services'))
-const { data: siteConfig } = await useAsyncData('site-config', () => $fetch('/api/site-config'))
+const { data: services } = await useCachedAsyncData('services', () => $fetch('/api/services'))
+const { data: siteConfig } = await useCachedAsyncData('site-config', () => $fetch('/api/site-config'))
 
 const available = computed(() => siteConfig.value?.availableForWork ?? false)
 </script>

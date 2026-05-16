@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const activeTab = ref('All')
 
-const { data: allProjects } = await useAsyncData('featured-projects', () =>
+const { data: allProjects } = await useCachedAsyncData('featured-projects', () =>
   $fetch('/api/projects', { query: { featured: 'true' } })
 )
 

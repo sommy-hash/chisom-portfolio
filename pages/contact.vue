@@ -24,7 +24,7 @@ useHead({
   link: [{ rel: 'canonical', href: 'https://chisomce.com/contact' }],
 })
 
-const { data: links } = await useAsyncData('contact-links', () => $fetch('/api/contact'))
+const { data: links } = await useCachedAsyncData('contact-links', () => $fetch('/api/contact'))
 
 const iconMap = {
   sms: markRaw(IconsSms),

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { data: hero } = await useAsyncData('hero', () => $fetch('/api/hero'))
+const { data: hero } = await useCachedAsyncData('hero', () => $fetch('/api/hero'))
 </script>
 
 <template>
