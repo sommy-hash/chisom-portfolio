@@ -62,3 +62,14 @@ html.nav-open body {
   touch-action: none;
   overscroll-behavior: none;
 }
+
+/* Container side margins on tablet+ (mobile keeps per-section max-md:px-4) */
+@media (min-width: 768px) {
+  .container { padding-inline: 2rem; }
+}
+@media (min-width: 1024px) {
+  .container { padding-inline: 3rem; }
+}
+@media (min-width: 1280px) {
+  .container { padding-inline: 4rem; }
+}

@@ -4,6 +4,12 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-05-12',
   devtools: { enabled: process.env.NODE_ENV !== 'production' },
 
+  // Auto-reload when a stale chunk fails to load post-deploy
+  // (https://nuxt.com/docs/getting-started/error-handling#chunk-errors)
+  experimental: {
+    emitRouteChunkError: 'automatic',
+  },
+
   colorMode: {
     preference: 'light',
     fallback: 'light',

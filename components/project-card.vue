@@ -18,7 +18,9 @@ defineProps({
       />
     </div>
     <div class="mt-10 max-md:mt-4 flex items-center justify-between">
-      <h3 class="font-afacad font-bold text-[#2A2A2A] text-[32px]/none max-md:text-[20px]/none">
+      <h3
+        class="font-afacad font-bold text-[#2A2A2A] text-[32px]/none max-md:text-[20px]/none"
+      >
         {{ name }}
       </h3>
       <a
@@ -27,7 +29,9 @@ defineProps({
         class="font-afacad font-semibold text-[#999999] text-2xl/none max-md:text-sm/none flex items-center gap-3 transition-colors duration-200 hover:text-[#2A2A2A]"
       >
         View
-        <span class="inline-flex transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:translate-x-[2px]">
+        <span
+          class="inline-flex transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:translate-x-[2px]"
+        >
           <icons-arrow-up />
         </span>
       </a>
@@ -41,7 +45,9 @@ defineProps({
         {{ tag }}
       </span>
     </div>
-    <p class="mt-4 font-mulish text-[#999999] text-[26px]/[33px] max-md:text-[13px]/[20px] font-semibold">
+    <p
+      class="mt-4 font-mulish text-[#999999] text-[18px]/[28px] max-md:text-[13px]/[20px] font-semibold"
+    >
       {{ description }}
     </p>
   </div>

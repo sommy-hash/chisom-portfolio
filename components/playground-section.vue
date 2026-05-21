@@ -28,19 +28,35 @@ const { data: images } = await useCachedAsyncData('playground-preview', () => $f
         </div>
 
         <div data-aos="fade-up" data-aos-delay="120" class="bg-[#FAFAFA] rounded-[20px] py-8 mt-10">
-          <div class="overflow-x-auto overflow-y-hidden px-8 max-md:px-4 playground-scroll">
-            <div class="flex gap-6 w-max">
-              <div
-                v-for="img in images"
-                :key="img.id"
-                class="flex-none w-[370px] max-md:w-[260px] rounded-[20px] overflow-hidden select-none"
-              >
-                <img
-                  :src="img.src"
-                  :alt="img.label"
-                  class="w-full h-full object-cover pointer-events-none"
-                  draggable="false"
-                />
+          <div class="overflow-x-clip px-8 max-md:px-4 playground-marquee">
+            <div class="flex w-max playground-marquee-track">
+              <div class="flex gap-6 pr-6">
+                <div
+                  v-for="img in images"
+                  :key="img.id"
+                  class="flex-none w-[370px] max-md:w-[260px] rounded-[20px] overflow-hidden select-none relative transition-transform duration-300 ease-out motion-safe:hover:scale-[1.06] hover:z-10"
+                >
+                  <img
+                    :src="img.src"
+                    :alt="img.label"
+                    class="w-full h-full object-cover pointer-events-none"
+                    draggable="false"
+                  />
+                </div>
+              </div>
+              <div class="flex gap-6 pr-6" aria-hidden="true">
+                <div
+                  v-for="img in images"
+                  :key="`dup-${img.id}`"
+                  class="flex-none w-[370px] max-md:w-[260px] rounded-[20px] overflow-hidden select-none relative transition-transform duration-300 ease-out motion-safe:hover:scale-[1.06] hover:z-10"
+                >
+                  <img
+                    :src="img.src"
+                    :alt="img.label"
+                    class="w-full h-full object-cover pointer-events-none"
+                    draggable="false"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -51,11 +67,22 @@ const { data: images } = await useCachedAsyncData('playground-preview', () => $f
 </template>
 
 <style scoped>
-.playground-scroll {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+@media (prefers-reduced-motion: no-preference) {
+  .playground-marquee-track {
+    animation: playground-marquee 90s linear infinite;
+    will-change: transform;
+  }
 }
-.playground-scroll::-webkit-scrollbar {
-  display: none;
+.playground-marquee:hover .playground-marquee-track,
+.playground-marquee:focus-within .playground-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes playground-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 </style>

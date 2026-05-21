@@ -1,11 +1,19 @@
 <script setup lang="ts">
-const { data: hero } = await useCachedAsyncData('hero', () => $fetch('/api/hero'))
+const { data: hero } = await useCachedAsyncData("hero", () =>
+  $fetch("/api/hero"),
+);
 </script>
 
 <template>
-  <div v-if="hero" class="container mx-auto pt-24 pb-50 max-md:pt-10 max-md:pb-16 max-md:px-4">
+  <div
+    v-if="hero"
+    class="container mx-auto pt-24 pb-50 max-md:pt-10 max-md:pb-16 max-md:px-4"
+  >
     <div>
-      <h1 data-aos="fade-up" class="text-[#2A2A2A] text-[48px]/[64px] max-md:text-[28px]/[36px] font-bold font-afacad whitespace-pre-line">
+      <h1
+        data-aos="fade-up"
+        class="text-[#2A2A2A] text-[48px]/[64px] max-md:text-[28px]/[36px] font-bold font-afacad whitespace-pre-line"
+      >
         {{ hero.headline }}
       </h1>
       <!-- eslint-disable-next-line vue/no-v-html -->
@@ -19,7 +27,7 @@ const { data: hero } = await useCachedAsyncData('hero', () => $fetch('/api/hero'
     <div
       data-aos="fade-up"
       data-aos-delay="220"
-      class="font-mlish text-2xl/none max-md:text-base/none font-bold mt-18 max-md:mt-8 flex items-center gap-4 max-md:flex-col max-md:items-stretch"
+      class="font-mulish text-2xl/none max-md:text-base/none font-semibold mt-18 max-md:mt-8 flex items-center gap-4 max-md:flex-col max-md:items-stretch"
     >
       <a
         :href="hero.ctaLink"
@@ -29,7 +37,9 @@ const { data: hero } = await useCachedAsyncData('hero', () => $fetch('/api/hero'
           class="rounded-[100px] text-white bg-[#0A0A0A] px-8 py-6 max-md:px-6 max-md:py-4 shadow-[inset_6px_6px_12px_0px_rgba(255,255,255,0.25)] flex items-center justify-center gap-4"
         >
           {{ hero.ctaLabel }}
-          <span class="inline-flex transition-transform duration-300 ease-out group-hover:rotate-[10deg]">
+          <span
+            class="inline-flex transition-transform duration-300 ease-out group-hover:rotate-[10deg]"
+          >
             <icons-phone />
           </span>
         </div>
