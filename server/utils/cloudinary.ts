@@ -1,4 +1,5 @@
-import { v2 as cloudinary } from 'cloudinary'
+import { Readable } from 'node:stream'
+import { v2 as cloudinary, type UploadApiResponse } from 'cloudinary'
 
 let configured = false
 
@@ -28,11 +29,10 @@ export async function uploadImage(buffer: Buffer, mimeType: string): Promise<str
 
 export async function uploadDocument(
   buffer: Buffer,
-  mimeType: string,
+  _mimeType: string,
   filename: string,
 ): Promise<string> {
   configure()
-  const dataUri = `data:${mimeType};base64,${buffer.toString('base64')}`
 
   // For raw uploads, Cloudinary uses public_id verbatim (extension included)
   // as the URL path, so we set it explicitly with a unique suffix.
@@ -42,10 +42,19 @@ export async function uploadDocument(
   const suffix = Math.random().toString(36).slice(2, 8)
   const publicId = ext ? `${base}-${suffix}.${ext}` : `${base}-${suffix}`
 
-  const result = await cloudinary.uploader.upload(dataUri, {
-    folder: 'chisom/docs',
-    resource_type: 'raw',
-    public_id: publicId,
+  const result = await new Promise<UploadApiResponse>((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      {
+        folder: 'chisom/docs',
+        resource_type: 'raw',
+        public_id: publicId,
+      },
+      (err, res) => {
+        if (err || !res) reject(err ?? new Error('Cloudinary returned no result'))
+        else resolve(res)
+      },
+    )
+    Readable.from(buffer).pipe(stream)
   })
 
   return result.secure_url

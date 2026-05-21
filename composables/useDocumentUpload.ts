@@ -17,10 +17,19 @@ export function useDocumentUpload() {
 
       return data
     } catch (e: unknown) {
-      const fe = e as { data?: { statusMessage?: string; message?: string }; statusMessage?: string; message?: string }
+      const fe = e as {
+        data?: {
+          data?: { message?: string }
+          statusMessage?: string
+          message?: string
+        }
+        statusMessage?: string
+        message?: string
+      }
       const msg =
-        fe?.data?.statusMessage ||
+        fe?.data?.data?.message ||
         fe?.data?.message ||
+        fe?.data?.statusMessage ||
         fe?.statusMessage ||
         fe?.message ||
         'Upload failed'
