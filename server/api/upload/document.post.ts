@@ -70,6 +70,13 @@ export default defineEventHandler(async (event) => {
   }
 
   const filename = sanitizeFilename(filePart.filename ?? 'document', mimeType)
-  const url = await uploadDocument(filePart.data, mimeType, filename)
-  return { url, filename }
+
+  try {
+    const url = await uploadDocument(filePart.data, mimeType, filename)
+    return { url, filename }
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Unknown upload error'
+    console.error('[upload/document] Cloudinary upload failed:', err)
+    throw createError({ statusCode: 502, statusMessage: `Document upload failed: ${msg}` })
+  }
 })

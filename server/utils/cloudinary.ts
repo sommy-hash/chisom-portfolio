@@ -34,12 +34,18 @@ export async function uploadDocument(
   configure()
   const dataUri = `data:${mimeType};base64,${buffer.toString('base64')}`
 
+  // For raw uploads, Cloudinary uses public_id verbatim (extension included)
+  // as the URL path, so we set it explicitly with a unique suffix.
+  const dot = filename.lastIndexOf('.')
+  const base = dot > 0 ? filename.slice(0, dot) : filename
+  const ext = dot > 0 ? filename.slice(dot + 1) : ''
+  const suffix = Math.random().toString(36).slice(2, 8)
+  const publicId = ext ? `${base}-${suffix}.${ext}` : `${base}-${suffix}`
+
   const result = await cloudinary.uploader.upload(dataUri, {
     folder: 'chisom/docs',
     resource_type: 'raw',
-    use_filename: true,
-    unique_filename: true,
-    filename_override: filename,
+    public_id: publicId,
   })
 
   return result.secure_url

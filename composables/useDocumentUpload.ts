@@ -17,9 +17,15 @@ export function useDocumentUpload() {
 
       return data
     } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : 'Upload failed'
+      const fe = e as { data?: { statusMessage?: string; message?: string }; statusMessage?: string; message?: string }
+      const msg =
+        fe?.data?.statusMessage ||
+        fe?.data?.message ||
+        fe?.statusMessage ||
+        fe?.message ||
+        'Upload failed'
       error.value = msg
-      throw e
+      throw new Error(msg)
     } finally {
       uploading.value = false
     }
