@@ -57,5 +57,8 @@ export async function uploadDocument(
     Readable.from(buffer).pipe(stream)
   })
 
-  return result.secure_url
+  // Add fl_attachment so the browser downloads the file instead of viewing it inline.
+  // The HTML `download` attribute is ignored cross-origin, so we make the server send
+  // Content-Disposition: attachment via Cloudinary's transformation flag.
+  return result.secure_url.replace(/\/upload\//, '/upload/fl_attachment/')
 }
