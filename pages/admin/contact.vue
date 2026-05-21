@@ -2,7 +2,30 @@
 definePageMeta({ layout: 'admin', middleware: 'admin', title: 'Contact Links' })
 
 const toast = useToast()
+const { upload: uploadDoc, uploading: uploadingDoc } = useDocumentUpload()
 const { data: links, refresh } = await useFetch('/api/contact')
+
+const DOC_ACCEPT = '.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+
+async function handleDocUpload(
+  e: Event,
+  target: { href: string; value: string; download: boolean; label: string },
+) {
+  const file = (e.target as HTMLInputElement).files?.[0]
+  if (!file) return
+  try {
+    const { url, filename } = await uploadDoc(file)
+    target.href = url
+    target.download = true
+    if (!target.value) target.value = filename
+    toast.add({ title: 'Document uploaded', color: 'success' })
+  } catch (err) {
+    const msg = err instanceof Error && err.message ? err.message : 'Upload failed'
+    toast.add({ title: msg, color: 'error' })
+  } finally {
+    ;(e.target as HTMLInputElement).value = ''
+  }
+}
 
 const listEl = ref<HTMLElement | null>(null)
 useDragSort(listEl, links, '/api/contact/reorder')
@@ -155,8 +178,32 @@ async function doDelete() {
           <UFormField label="Display Value">
             <UInput v-model="newLink.value" placeholder="sommyeke@gmail.com" class="w-full" />
           </UFormField>
-          <UFormField label="URL / href" required>
-            <UInput v-model="newLink.href" placeholder="mailto:... or https://..." class="w-full" />
+          <UFormField label="URL / href" required hint="Paste a URL or upload a resume (PDF/DOC).">
+            <div class="space-y-2">
+              <UInput v-model="newLink.href" placeholder="mailto:... or https://..." class="w-full" />
+              <div class="flex items-center gap-2">
+                <label class="cursor-pointer">
+                  <input
+                    type="file"
+                    :accept="DOC_ACCEPT"
+                    class="hidden"
+                    aria-label="Upload resume document"
+                    @change="(e) => handleDocUpload(e, newLink)"
+                  />
+                  <UButton
+                    as="span"
+                    variant="outline"
+                    color="neutral"
+                    icon="i-lucide-file-up"
+                    size="sm"
+                    :loading="uploadingDoc"
+                  >
+                    Upload PDF / DOC
+                  </UButton>
+                </label>
+                <span class="text-xs text-admin-muted font-mulish">PDF, DOC, DOCX up to 15 MB</span>
+              </div>
+            </div>
           </UFormField>
           <div class="flex gap-6">
             <label class="flex items-center gap-2 cursor-pointer">
@@ -193,8 +240,32 @@ async function doDelete() {
           <UFormField label="Display Value">
             <UInput v-model="editTarget.value" class="w-full" />
           </UFormField>
-          <UFormField label="URL / href" required>
-            <UInput v-model="editTarget.href" class="w-full" />
+          <UFormField label="URL / href" required hint="Paste a URL or upload a resume (PDF/DOC).">
+            <div class="space-y-2">
+              <UInput v-model="editTarget.href" class="w-full" />
+              <div class="flex items-center gap-2">
+                <label class="cursor-pointer">
+                  <input
+                    type="file"
+                    :accept="DOC_ACCEPT"
+                    class="hidden"
+                    aria-label="Upload replacement document"
+                    @change="(e) => editTarget && handleDocUpload(e, editTarget)"
+                  />
+                  <UButton
+                    as="span"
+                    variant="outline"
+                    color="neutral"
+                    icon="i-lucide-file-up"
+                    size="sm"
+                    :loading="uploadingDoc"
+                  >
+                    Upload PDF / DOC
+                  </UButton>
+                </label>
+                <span class="text-xs text-admin-muted font-mulish">PDF, DOC, DOCX up to 15 MB</span>
+              </div>
+            </div>
           </UFormField>
           <div class="flex gap-6">
             <label class="flex items-center gap-2 cursor-pointer">

@@ -25,3 +25,22 @@ export async function uploadImage(buffer: Buffer, mimeType: string): Promise<str
 
   return result.secure_url
 }
+
+export async function uploadDocument(
+  buffer: Buffer,
+  mimeType: string,
+  filename: string,
+): Promise<string> {
+  configure()
+  const dataUri = `data:${mimeType};base64,${buffer.toString('base64')}`
+
+  const result = await cloudinary.uploader.upload(dataUri, {
+    folder: 'chisom/docs',
+    resource_type: 'raw',
+    use_filename: true,
+    unique_filename: true,
+    filename_override: filename,
+  })
+
+  return result.secure_url
+}
