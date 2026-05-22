@@ -63,13 +63,15 @@ html.nav-open body {
   overscroll-behavior: none;
 }
 
-/* Container side margins on tablet+ (mobile keeps per-section max-md:px-4) */
-@media (min-width: 768px) {
-  .container { padding-inline: 2rem; }
+/* Container behaviour (Framer-style breakpoints, capped width):
+   - <800px:    20px gutters, full-width
+   - 800-1199px: 40px gutters, scales with viewport
+   - >=1200px:  max-width 1200px centered, auto gutters grow with viewport */
+.container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
 }
-@media (min-width: 1024px) {
-  .container { padding-inline: 3rem; }
-}
-@media (min-width: 1280px) {
-  .container { padding-inline: 4rem; }
+@media (min-width: 800px) {
+  .container { padding-inline: 2.5rem; }
 }
