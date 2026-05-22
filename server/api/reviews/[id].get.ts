@@ -1,7 +1,8 @@
 import { prisma } from '~/server/utils/prisma'
+import { requireObjectId } from '~/server/utils/validators'
 
 export default defineEventHandler(async (event) => {
-  const id = getRouterParam(event, 'id')!
+  const id = requireObjectId(getRouterParam(event, 'id'))
   const review = await prisma.review.findUnique({ where: { id } })
   if (!review) throw createError({ statusCode: 404, statusMessage: 'Review not found' })
   return review

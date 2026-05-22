@@ -1,8 +1,9 @@
 import { prisma } from '~/server/utils/prisma'
+import { requireObjectId } from '~/server/utils/validators'
 
 export default defineEventHandler(async (event) => {
   await requireAdmin(event)
-  const id = getRouterParam(event, 'id')!
+  const id = requireObjectId(getRouterParam(event, 'id'))
   await prisma.contactLink.delete({ where: { id } })
   return { ok: true }
 })
