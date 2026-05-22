@@ -2,7 +2,7 @@ export default defineNuxtConfig({
   modules: ['@nuxt/ui', 'nuxt-auth-utils', '@nuxtjs/sitemap', '@nuxt/image'],
   css: ['~/assets/css/main.css'],
   compatibilityDate: '2025-05-12',
-  devtools: { enabled: process.env.NODE_ENV !== 'production' },
+  devtools: { enabled: process.env.NUXT_DEVTOOLS === '1' },
 
   // Auto-reload when a stale chunk fails to load post-deploy
   // (https://nuxt.com/docs/getting-started/error-handling#chunk-errors)
@@ -47,29 +47,20 @@ export default defineNuxtConfig({
     adminName: process.env.ADMIN_NAME,
     session: {
       maxAge: 60 * 60 * 8, // 8 hours
-      cookie: { sameSite: 'lax', secure: true, httpOnly: true },
+      cookie: { sameSite: 'strict', secure: true, httpOnly: true },
     },
   },
 
   nitro: {
     routeRules: {
+      // CSP, HSTS, COOP, CORP and Permissions-Policy are set per-request in
+      // server/middleware/01.security-headers.ts so script-src can carry a
+      // per-request nonce instead of 'unsafe-inline'. Static headers stay here.
       '/**': {
         headers: {
           'X-Content-Type-Options': 'nosniff',
           'X-Frame-Options': 'DENY',
           'Referrer-Policy': 'strict-origin-when-cross-origin',
-          'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-          'Content-Security-Policy': [
-            "default-src 'self'",
-            "script-src 'self' 'unsafe-inline'",
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-            "font-src 'self' https://fonts.gstatic.com",
-            "img-src 'self' data: blob: https://res.cloudinary.com",
-            "connect-src 'self'",
-            "frame-ancestors 'none'",
-            "object-src 'none'",
-            "base-uri 'self'",
-          ].join('; '),
           'X-Powered-By': '',
         },
       },
