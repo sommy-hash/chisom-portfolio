@@ -15,11 +15,10 @@ const EXT_BY_MIME: Record<string, string> = {
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
 }
 
-// Magic byte signatures
 const MAGIC: Record<string, number[][]> = {
-  'application/pdf': [[0x25, 0x50, 0x44, 0x46]], // %PDF
-  'application/msword': [[0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]], // OLE2 compound
-  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': [[0x50, 0x4b, 0x03, 0x04]], // PK zip
+  'application/pdf': [[0x25, 0x50, 0x44, 0x46]],
+  'application/msword': [[0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]],
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': [[0x50, 0x4b, 0x03, 0x04]],
 }
 
 function hasValidMagic(buf: Buffer, mime: string): boolean {
@@ -75,17 +74,9 @@ export default defineEventHandler(async (event) => {
     const url = await uploadDocument(filePart.data, mimeType, filename)
     return { url, filename }
   } catch (err) {
-    const cloudErr = err as { message?: string; http_code?: number; error?: { message?: string } }
-    const msg =
-      cloudErr?.error?.message ||
-      cloudErr?.message ||
-      (err instanceof Error ? err.message : 'Unknown upload error')
+    // Keep upstream detail in server logs only; do not leak Cloudinary error
+    // strings (account IDs, internal reasons) to the client.
     console.error('[upload/document] Cloudinary upload failed:', err)
-    throw createError({
-      statusCode: 502,
-      statusMessage: 'Document upload failed',
-      message: msg,
-      data: { message: msg, cloudinaryCode: cloudErr?.http_code },
-    })
+    throw createError({ statusCode: 502, statusMessage: 'Document upload failed' })
   }
 })

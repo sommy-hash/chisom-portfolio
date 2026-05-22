@@ -5,15 +5,24 @@ export default defineNitroPlugin(async () => {
   const config = useRuntimeConfig()
 
   try {
-  // Create admin user on first boot only
+  // Create admin user on first boot only.
+  // Refuse to seed with weak/missing credentials so a forgotten env var
+  // cannot land a known password on a public deployment.
   const adminCount = await prisma.adminUser.count()
   if (adminCount === 0) {
-    const email = config.adminEmail || 'admin@chisomce.com'
-    const password = config.adminPassword || 'changeme123'
+    const email = config.adminEmail
+    const password = config.adminPassword
     const name = config.adminName || 'Chisom'
-    const passwordHash = await bcrypt.hash(password, 12)
-    await prisma.adminUser.create({ data: { email, passwordHash, name } })
-    console.log('[seed] Admin user created')
+
+    if (!email || !password || password.length < 16) {
+      console.warn('[seed] Skipping admin seed: ADMIN_EMAIL and ADMIN_PASSWORD (>=16 chars) must be set')
+    } else if (/^changeme/i.test(password) || /password/i.test(password)) {
+      console.warn('[seed] Skipping admin seed: ADMIN_PASSWORD matches a known-weak pattern')
+    } else {
+      const passwordHash = await bcrypt.hash(password, 12)
+      await prisma.adminUser.create({ data: { email: email.toLowerCase().trim(), passwordHash, name } })
+      console.log('[seed] Admin user created')
+    }
   }
 
   // Seed projects if none exist
