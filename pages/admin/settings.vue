@@ -17,8 +17,8 @@ async function changePassword() {
     toast.add({ title: 'New passwords do not match', color: 'error' })
     return
   }
-  if (passwordForm.newPassword.length < 8) {
-    toast.add({ title: 'Password must be at least 8 characters', color: 'error' })
+  if (passwordForm.newPassword.length < 12) {
+    toast.add({ title: 'Password must be at least 12 characters', color: 'error' })
     return
   }
   savingPassword.value = true
