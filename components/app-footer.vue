@@ -4,8 +4,8 @@ const { data: hero } = await useCachedAsyncData('hero', () => $fetch('/api/hero'
 
 <template>
   <footer>
-    <div class="container mx-auto pt-24 pb-15 max-md:pt-12 max-md:pb-10 max-md:px-4">
-      <div class="flex justify-center mb-15 max-md:mb-8">
+    <div class="container mx-auto pt-[60px] pb-[60px] max-md:pt-[40px] max-md:pb-[40px]">
+      <div class="flex justify-center mb-[60px] max-md:mb-8">
         <NuxtImg
           src="/footer.png"
           alt=""
@@ -17,7 +17,7 @@ const { data: hero } = await useCachedAsyncData('hero', () => $fetch('/api/hero'
       </div>
 
       <div class="text-center">
-        <h2 data-aos="fade-up" class="font-afacad font-bold text-[#2A2A2A] text-[36px]/[48px] max-md:text-[22px]/[30px]">
+        <h2 data-aos="fade-up" class="font-afacad font-medium text-[#2A2A2A] text-[28px]/[36px] max-md:text-[22px]/[28px]">
           Have A Product In Mind? Let's Make It Feel Effortless To Use.
         </h2>
         <NuxtLink
@@ -26,7 +26,7 @@ const { data: hero } = await useCachedAsyncData('hero', () => $fetch('/api/hero'
           to="/contact"
           target="_blank"
           rel="noopener"
-          class="group inline-flex items-center gap-3 font-afacad font-semibold text-[#999999] text-[24px]/[30px] max-md:text-[15px]/[22px] mt-4 transition-colors duration-200 hover:text-[#2A2A2A]"
+          class="group inline-flex items-center gap-[3px] font-afacad font-medium text-[#999999] text-[16px]/[22px] tracking-[0.02em] mt-4 transition-colors duration-200 hover:text-[#2A2A2A]"
         >
           Book a call
           <span class="inline-flex transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:translate-x-[2px]">
@@ -35,21 +35,20 @@ const { data: hero } = await useCachedAsyncData('hero', () => $fetch('/api/hero'
         </NuxtLink>
       </div>
 
-      <dashed-divider class="mt-20 max-md:mt-10" />
+      <dashed-divider class="mt-[60px] max-md:mt-10" />
 
-      <div class="mt-10 flex items-center justify-between max-md:flex-col max-md:items-start max-md:gap-5">
+      <div class="mt-[26px] flex items-center justify-between max-md:flex-col max-md:items-start max-md:gap-5">
         <a
           :href="`mailto:${hero?.email}`"
-          class="font-mulish text-[#999999] text-2xl max-md:text-sm font-semibold flex items-center gap-3 transition-colors duration-200 hover:text-[#2A2A2A]"
+          class="font-mulish text-[#999999] text-[14px]/[20px] tracking-[0.02em] font-medium transition-colors duration-200 hover:text-[#2A2A2A]"
         >
           {{ hero?.email }}
-          <icons-copy />
         </a>
-        <div class="flex items-center gap-6 text-2xl max-md:text-sm text-[#2A2A2A] max-md:flex-col max-md:items-start max-md:gap-3">
+        <div class="flex items-center gap-[18px] text-[16px]/[22px] tracking-[0.02em] text-[#2A2A2A] max-md:flex-col max-md:items-start max-md:gap-[10px]">
           <a
             href="https://x.com/_nanasommy_"
             target="_blank"
-            class="group font-afacad font-semibold flex items-center gap-2"
+            class="group font-afacad font-medium flex items-center gap-[3px]"
           >
             X (formerly known as Twitter)
             <span class="inline-flex transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:translate-x-[2px]">
@@ -59,7 +58,7 @@ const { data: hero } = await useCachedAsyncData('hero', () => $fetch('/api/hero'
           <a
             href="https://linkedin.com/in/chisom-chukwuemeka-eke/"
             target="_blank"
-            class="group font-afacad font-semibold flex items-center gap-2"
+            class="group font-afacad font-medium flex items-center gap-[3px]"
           >
             LinkedIn
             <span class="inline-flex transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:translate-x-[2px]">
@@ -70,11 +69,11 @@ const { data: hero } = await useCachedAsyncData('hero', () => $fetch('/api/hero'
       </div>
 
       <p
-        class="mt-20 max-md:mt-8 text-center font-mulish text-[#999999] text-base/none max-md:text-[11px]/none font-semibold"
+        class="mt-[60px] max-md:mt-8 text-center font-mulish text-[#999999] text-[14px]/[20px] tracking-[0.02em] font-medium"
       >
         © 2026 Chisom Chukwuemeka-Eke. All rights reserved.
       </p>
     </div>
-    <NuxtImg src="/hero.png" alt="" format="webp" loading="lazy" class="w-full" />
+    <NuxtImg src="/hero.png" alt="" format="webp" loading="lazy" class="w-full h-[24px] max-md:h-[18px] object-cover" />
   </footer>
 </template>

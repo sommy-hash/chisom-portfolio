@@ -22,33 +22,33 @@ const { data: about } = await useCachedAsyncData('about', () => $fetch('/api/abo
 
 <template>
   <div v-if="about">
-    <div class="container mx-auto pt-10 pb-30 max-md:pb-16 max-md:px-4">
-      <p data-aos="fade-up" class="font-ibm-plex-mono text-[#999999] text-[16px]/none mb-24 max-md:mb-10 max-md:text-[12px]/none">
+    <div class="container mx-auto pt-[40px] pb-[80px] max-md:pb-[64px]">
+      <p data-aos="fade-up" class="font-ibm-plex-mono text-[#999999] text-[14px]/[20px] tracking-[0.02em] mb-[60px] max-md:mb-[40px]">
         {{ about.statusText }}
       </p>
 
-      <h1 data-aos="fade-up" data-aos-delay="80" class="font-afacad text-[#2A2A2A] text-[48px]/[56px] max-md:text-[28px]/[36px] font-bold whitespace-pre-line">
+      <h1 data-aos="fade-up" data-aos-delay="80" class="font-afacad text-[#2A2A2A] text-[32px]/[43px] max-md:text-[24px]/[32px] font-medium whitespace-pre-line">
         {{ about.headline }}
       </h1>
 
       <div
-        class="mt-7 space-y-6 font-mulish text-[#999999] text-[26px]/[33px] max-md:text-[14px]/[22px] font-semibold"
+        class="mt-[18px] space-y-[16px] font-mulish text-[#999999] text-[15px]/[22px] max-md:text-[14px]/[20px] font-medium"
       >
         <!-- eslint-disable-next-line vue/no-v-html -->
         <p v-for="(para, i) in about.paragraphs" :key="i" v-html="para" data-aos="fade-up" :data-aos-delay="i * 90" />
       </div>
 
-      <div class="mt-30 max-md:mt-14">
-        <h2 data-aos="fade-up" class="font-afacad font-bold text-[#2A2A2A] text-[24px]/none max-md:text-[18px]/none mb-16 max-md:mb-8">
+      <div class="mt-[60px] max-md:mt-[40px]">
+        <h2 data-aos="fade-up" class="font-afacad font-medium text-[#2A2A2A] text-[22px]/[28px] max-md:text-[18px]/[24px] mb-[26px] max-md:mb-[18px]">
           {{ about.sectionTitle }}
         </h2>
 
-        <div class="max-w-[1001px] mx-auto space-y-2">
+        <div class="mx-auto space-y-[8px]">
           <div v-for="(item, i) in about.items" :key="item" data-aos="fade-up" :data-aos-delay="i * 60" class="">
-            <div class="flex items-center gap-6 max-md:gap-3">
+            <div class="flex items-center gap-[12px] max-md:gap-[10px]">
               <icons-arrow-right />
               <div
-                class="font-mulish text-[#999999] text-2xl/none max-md:text-sm/none font-semibold py-8 max-md:py-4"
+                class="font-mulish text-[#999999] text-[15px]/[22px] max-md:text-[14px]/[20px] font-medium py-[18px] max-md:py-[14px]"
               >
                 {{ item }}
               </div>

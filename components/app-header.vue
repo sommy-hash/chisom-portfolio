@@ -78,28 +78,28 @@ onBeforeUnmount(() => {
 
 <template>
   <section>
-    <NuxtImg src="/hero.png" alt="" format="webp" class="w-full" />
-    <div class="container mx-auto mt-[140px] max-md:mt-6 max-md:px-4">
+    <NuxtImg src="/hero.png" alt="" format="webp" class="w-full h-[24px] max-md:h-[18px] object-cover" />
+    <div class="container mx-auto mt-[60px] max-md:mt-6">
       <header class="flex justify-between items-center">
 
-        <div class="flex gap-6 items-center">
-          <div class="size-[100px] max-md:size-[56px] rounded-[8px] overflow-hidden">
+        <div class="flex gap-[12px] max-md:gap-[10px] items-center">
+          <div class="size-[48px] max-md:size-[40px] rounded-[10px] overflow-hidden">
             <img src="/chisom.jpg" alt="Chisom Chukwuemeka-Eke" class="w-full h-full object-cover" />
           </div>
-          <div class="space-y-2 max-md:space-y-0.5 font-mulish">
-            <p class="text-[#2A2A2A] text-[28px]/[35px] max-md:text-[16px]/[22px] font-bold">
+          <div class="space-y-[2px] font-mulish">
+            <p class="text-[#2A2A2A] text-[20px]/[26px] max-md:text-[16px]/[22px] font-medium">
               Chisom Chukwuemeka-Eke
             </p>
-            <p class="text-[#999999] text-2xl/[30px] max-md:text-sm/[18px] font-bold">
+            <p class="text-[#999999] text-[15px]/[20px] max-md:text-[13px]/[18px] tracking-[0.02em] font-medium">
               Product Designer
             </p>
           </div>
         </div>
 
         <!-- Desktop nav -->
-        <nav class="h-[51px] max-md:hidden">
-          <ul class="flex items-center gap-10 font-semibold text-[28px]/[37px] font-afacad text-[#999999]">
-            <li v-for="link in links" :key="link.to" class="relative pb-[10px] h-[51px]">
+        <nav class="max-md:hidden">
+          <ul class="flex items-center gap-[28px] font-medium text-[18px]/[24px] tracking-[0.02em] font-afacad text-[#999999]">
+            <li v-for="link in links" :key="link.to" class="relative pb-[10px]">
               <NuxtLink
                 :to="link.to"
                 :class="isActive(link.to) ? 'text-[#2A2A2A]' : 'text-[#999999]'"
@@ -109,7 +109,7 @@ onBeforeUnmount(() => {
               </NuxtLink>
               <span
                 v-if="isActive(link.to)"
-                class="absolute bottom-0 left-1/2 -translate-x-1/2 w-7 h-[6px] bg-[#2A2A2A] rounded-full"
+                class="absolute bottom-[2px] left-1/2 -translate-x-1/2 w-[20px] h-[3px] bg-[#2A2A2A] rounded-full"
               />
             </li>
           </ul>
@@ -146,11 +146,11 @@ onBeforeUnmount(() => {
       >
         <!-- Header row -->
         <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="size-9 rounded-[6px] overflow-hidden flex-none">
+          <div class="flex items-center gap-[12px]">
+            <div class="size-9 rounded-[10px] overflow-hidden flex-none">
               <img src="/chisom.jpg" alt="Chisom Chukwuemeka-Eke" class="w-full h-full object-cover" />
             </div>
-            <span class="font-mulish font-bold text-[13px]/none text-[#2A2A2A]">
+            <span class="font-mulish font-medium text-[14px]/[20px] tracking-[0.02em] text-[#2A2A2A]">
               Chisom Chukwuemeka-Eke
             </span>
           </div>
@@ -170,7 +170,7 @@ onBeforeUnmount(() => {
           <button
             v-for="(link, i) in links"
             :key="link.to"
-            class="menu-link font-afacad font-bold text-[52px]/[64px] text-left"
+            class="menu-link font-afacad font-medium text-[32px]/[43px] text-left"
             :class="isActive(link.to) ? 'text-[#2A2A2A]' : 'text-[#CCCCCC]'"
             :style="{ '--i': i }"
             @click="handleMobileNavClick(link.to)"
@@ -184,7 +184,7 @@ onBeforeUnmount(() => {
           <dashed-divider class="mb-5" />
           <a
             :href="`mailto:${hero?.email}`"
-            class="font-mulish font-semibold text-[13px]/none text-[#999999]"
+            class="font-mulish font-medium text-[12px]/[140%] tracking-[0.02em] text-[#999999]"
           >
             {{ hero?.email }}
           </a>

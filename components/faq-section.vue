@@ -34,25 +34,25 @@ watchEffect(() => {
 
 <template>
   <section>
-    <NuxtImg src="/other-patterns.png" alt="" format="webp" loading="lazy" class="w-full" />
-    <div class="container mx-auto pt-[124px] pb-30 max-md:pt-12 max-md:pb-16 max-md:px-4">
+    <NuxtImg src="/other-patterns.png" alt="" format="webp" loading="lazy" class="w-full h-[24px] max-md:h-[18px] object-cover" />
+    <div class="container mx-auto pt-[60px] pb-[80px] max-md:pt-[40px] max-md:pb-[64px]">
       <h2
         data-aos="fade-up"
-        class="text-[#2A2A2A] font-afacad text-[32px] max-md:text-[22px] font-semibold flex items-center gap-4"
+        class="text-[#2A2A2A] font-afacad text-[22px]/[28px] max-md:text-[18px]/[24px] font-medium flex items-center gap-[8px]"
       >
         <icons-faq />
         FAQs
       </h2>
 
-      <div class="mt-20 max-md:mt-10 max-w-[912px] mx-auto space-y-2">
+      <div class="mt-[32px] max-md:mt-[24px] mx-auto space-y-[8px]">
         <div v-for="(faq, i) in faqs" :key="faq.id" data-aos="fade-up" :data-aos-delay="i * 70">
           <button
-            class="w-full flex items-center justify-between py-8 max-md:py-5 text-left px-4"
+            class="w-full flex items-center justify-between py-[18px] max-md:py-[14px] text-left px-[4px]"
             :aria-expanded="open === faq.id"
             @click="toggle(faq.id)"
           >
             <span
-              class="font-afacad font-semibold text-[#2A2A2A] text-[26px]/none max-md:text-[15px]/none"
+              class="font-afacad font-medium text-[#2A2A2A] text-[18px]/[26px] max-md:text-[16px]/[24px] tracking-[0.02em]"
             >
               {{ faq.question }}
             </span>
@@ -70,7 +70,7 @@ watchEffect(() => {
           >
             <div class="overflow-hidden">
               <p
-                class="font-mulish text-[#999999] text-[18px]/[28px] max-md:text-[13px]/[20px] font-semibold pb-8 max-md:pb-5"
+                class="font-mulish text-[#999999] text-[15px]/[22px] max-md:text-[14px]/[20px] font-medium pb-[18px] max-md:pb-[14px] px-[4px]"
               >
                 {{ faq.answer }}
               </p>

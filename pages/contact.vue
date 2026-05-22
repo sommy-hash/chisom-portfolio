@@ -36,16 +36,16 @@ const iconMap = {
 </script>
 
 <template>
-  <div class="container mx-auto max-md:px-4">
-    <div class="pt-40 pb-50 max-md:pt-10 max-md:pb-16">
-      <h1 data-aos="fade-up" class="font-afacad text-[#2A2A2A] text-[48px]/[56px] max-md:text-[28px]/[36px] font-bold">
+  <div class="container mx-auto">
+    <div class="pt-[60px] pb-[80px] max-md:pt-[40px] max-md:pb-[64px]">
+      <h1 data-aos="fade-up" class="font-afacad text-[#2A2A2A] text-[32px]/[43px] max-md:text-[24px]/[32px] font-medium">
         Still Here?<br />
         We should probably talk.
       </h1>
       <p
         data-aos="fade-up"
         data-aos-delay="120"
-        class="mt-6 font-mulish text-[#999999] text-[20px]/[30px] max-md:text-[14px]/[22px] font-semibold max-w-[1260px]"
+        class="mt-[18px] font-mulish text-[#999999] text-[16px]/[22px] max-md:text-[14px]/[20px] font-medium"
       >
         I'm open to freelance, contract, and full-time opportunities. Whether
         you're <b class="text-[#2A2A2A]">building</b> from scratch or
@@ -54,38 +54,36 @@ const iconMap = {
       </p>
     </div>
 
-    <div class="mt-24 max-md:mt-8">
+    <div class="mt-[24px] max-md:mt-[16px]">
       <h2
         data-aos="fade-up"
-        class="font-afacad font-semibold text-[#2A2A2A] text-[32px]/none max-md:text-[20px]/none mb-16 max-md:mb-8"
+        class="font-afacad font-medium text-[#2A2A2A] text-[22px]/[28px] max-md:text-[18px]/[24px] mb-[26px] max-md:mb-[18px]"
       >
         Best Ways To Reach Me
       </h2>
 
-      <div class="max-w-[912px] mx-auto space-y-2">
-        <div v-for="(item, i) in links" :key="item.id" data-aos="fade-up" :data-aos-delay="i * 90" class="pt-8 max-md:pt-5">
-          <div class="flex items-center gap-4 mb-4">
+      <div class="mx-auto space-y-[8px]">
+        <div v-for="(item, i) in links" :key="item.id" data-aos="fade-up" :data-aos-delay="i * 90" class="pt-[18px] max-md:pt-[14px]">
+          <div class="flex items-center gap-[8px] mb-[6px]">
             <component :is="iconMap[item.iconName as keyof typeof iconMap]" />
-            <span class="font-afacad font-bold text-[#2A2A2A] text-[32px]/none max-md:text-[20px]/none">
+            <span class="font-afacad font-medium text-[#2A2A2A] text-[18px]/[26px] max-md:text-[16px]/[24px] tracking-[0.02em]">
               {{ item.label }}
             </span>
           </div>
-          <div class="group flex items-center gap-4">
-            <a
-              :href="item.href"
-              :target="item.external ? '_blank' : undefined"
-              :rel="item.external ? 'noopener noreferrer' : undefined"
-              :download="item.download ? '' : undefined"
-              class="font-mulish text-[#999999] text-[26px]/[33px] max-md:text-[14px]/[20px] font-semibold hover:text-[#2A2A2A] transition-colors break-all"
-            >
-              {{ item.value }}
-            </a>
+          <a
+            :href="item.href"
+            :target="item.external ? '_blank' : undefined"
+            :rel="item.external ? 'noopener noreferrer' : undefined"
+            :download="item.download ? '' : undefined"
+            class="group inline-flex items-center gap-[3px] font-mulish text-[#999999] text-[16px]/[22px] max-md:text-[14px]/[20px] tracking-[0.02em] font-medium hover:text-[#2A2A2A] transition-colors break-all"
+          >
+            {{ item.value }}
             <span class="inline-flex transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:translate-x-[2px]">
               <icons-download v-if="item.download" />
-              <icons-arrow-up v-else class="text-[#999999] flex-none" />
+              <icons-arrow-up v-else class="flex-none" />
             </span>
-          </div>
-          <dashed-divider class="mt-8 max-md:mt-5" />
+          </a>
+          <dashed-divider class="mt-[18px] max-md:mt-[14px]" />
         </div>
       </div>
     </div>

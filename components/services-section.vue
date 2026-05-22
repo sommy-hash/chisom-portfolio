@@ -7,47 +7,47 @@ const available = computed(() => siteConfig.value?.availableForWork ?? false)
 
 <template>
   <section>
-    <NuxtImg src="/other-patterns.png" alt="" format="webp" loading="lazy" class="w-full" />
-    <div class="container mx-auto pt-[124px] pb-30 max-md:pt-12 max-md:pb-16 max-md:px-4">
+    <NuxtImg src="/other-patterns.png" alt="" format="webp" loading="lazy" class="w-full h-[24px] max-md:h-[18px] object-cover" />
+    <div class="container mx-auto pt-[60px] pb-[80px] max-md:pt-[40px] max-md:pb-[64px]">
       <div
         data-aos="fade-up"
         class="flex items-center justify-between max-md:flex-col max-md:items-start max-md:gap-2"
       >
         <h2
-          class="text-[#2A2A2A] font-afacad text-[32px] max-md:text-[22px] font-semibold flex items-center gap-4"
+          class="text-[#2A2A2A] font-afacad text-[22px]/[28px] max-md:text-[18px]/[24px] font-medium flex items-center gap-[8px]"
         >
           <icons-pen /> Design Services
         </h2>
         <p
           v-if="available"
-          class="font-afacad font-semibold text-[#00CF2D] text-[28px]/none max-md:text-[16px]/none"
+          class="font-afacad font-medium text-[#00CF2D] text-[14px]/[20px] tracking-[0.02em]"
         >
           <span class="dot-pulse">•</span> Currently available to work!
         </p>
         <p
           v-else
-          class="font-afacad font-semibold text-[#999999] text-[28px]/none max-md:text-[16px]/none"
+          class="font-afacad font-medium text-[#999999] text-[14px]/[20px] tracking-[0.02em]"
         >
           • Not currently available
         </p>
       </div>
 
       <div
-        class="grid grid-cols-2 gap-x-20 mt-16 max-md:grid-cols-1 max-md:gap-y-12 max-md:mt-8"
+        class="grid grid-cols-2 gap-x-[32px] mt-[32px] max-md:grid-cols-1 max-md:gap-y-[48px] max-md:mt-[24px]"
       >
         <div v-for="(service, i) in services" :key="service.id" data-aos="fade-up" :data-aos-delay="i * 100" class="group">
-          <div class="h-[180px] rounded-[31px] overflow-hidden mb-[30px]">
+          <div class="h-[180px] rounded-[10px] overflow-hidden mb-[18px]">
             <img
               :src="service.image"
               :alt="service.title"
               class="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
             />
           </div>
-          <h3 class="font-afacad font-bold text-[#2A2A2A] text-[36px]/none max-md:text-[24px]/none">
+          <h3 class="font-afacad font-medium text-[#2A2A2A] text-[20px]/[26px] max-md:text-[18px]/[24px]">
             {{ service.title }}
           </h3>
           <p
-            class="font-mulish text-[#999999] text-[22px]/[28px] max-md:text-[14px]/[22px] font-semibold mt-4"
+            class="font-mulish text-[#999999] text-[15px]/[22px] max-md:text-[14px]/[20px] font-medium mt-[10px]"
           >
             {{ service.description }}
           </p>
@@ -55,7 +55,7 @@ const available = computed(() => siteConfig.value?.availableForWork ?? false)
             to="/contact"
             target="_blank"
             rel="noopener"
-            class="inline-block mt-10 max-md:mt-6 font-mulish font-bold text-[#2A2A2A] text-[24px]/none max-md:text-[16px]/none bg-[#F5F5F5] rounded-full px-8 py-5 max-md:px-6 max-md:py-3 transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.98]"
+            class="inline-block mt-[18px] max-md:mt-[16px] font-mulish font-medium text-[#2A2A2A] text-[14px]/[20px] tracking-[0.02em] bg-[#F5F5F5] rounded-[28px] px-[26px] py-[10px] transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.98]"
           >
             Book a call
           </NuxtLink>
@@ -64,12 +64,12 @@ const available = computed(() => siteConfig.value?.availableForWork ?? false)
 
       <p
         data-aos="fade-up"
-        class="mt-20 max-md:mt-10 text-center font-mulish text-[#999999] text-[26px]/none max-md:text-[14px]/none font-semibold flex items-center justify-center gap-2 flex-wrap"
+        class="mt-[60px] max-md:mt-[40px] text-center font-mulish text-[#999999] text-[15px]/[22px] max-md:text-[14px]/[20px] font-medium flex items-center justify-center gap-[8px] flex-wrap"
       >
         <icons-warning />
         Can't find what you're looking for?
         <span
-          class="text-[#2A2A2A] font-mulish font-bold text-[26px]/none max-md:text-[14px]/none underline-dots"
+          class="text-[#2A2A2A] font-mulish font-medium text-[15px]/[22px] max-md:text-[14px]/[20px] underline-dots"
         >
           Text me!
         </span>

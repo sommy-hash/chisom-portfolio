@@ -4,14 +4,14 @@ const active = defineModel({ default: 'All' })
 </script>
 
 <template>
-  <ul class="flex items-center gap-10 max-md:gap-5 font-semibold text-[28px]/[37px] max-md:text-[16px]/[24px] font-afacad text-[#999999]">
-    <li v-for="tab in tabs" :key="tab" class="relative pb-[10px] h-[51px] max-md:h-8 max-md:pb-1 cursor-pointer" @click="active = tab">
+  <ul class="flex items-center gap-[20px] max-md:gap-[14px] font-medium text-[16px]/[22px] max-md:text-[14px]/[20px] tracking-[0.02em] font-afacad text-[#999999]">
+    <li v-for="tab in tabs" :key="tab" class="relative pb-[10px] cursor-pointer" @click="active = tab">
       <span :class="active === tab ? 'text-[#2A2A2A]' : 'text-[#999999]'">
         {{ tab }}
       </span>
       <span
         v-if="active === tab"
-        class="absolute bottom-0 left-1/2 -translate-x-1/2 w-7 h-[6px] bg-[#2A2A2A] rounded-full"
+        class="absolute bottom-[2px] left-1/2 -translate-x-1/2 w-[18px] h-[3px] bg-[#2A2A2A] rounded-full"
       />
     </li>
   </ul>

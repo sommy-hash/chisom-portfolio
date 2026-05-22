@@ -1,9 +1,9 @@
 <template>
   <svg
-    width="28"
-    height="28"
+    width="16"
+    height="16"
     viewBox="0 0 28 28"
-    class="max-md:w-[18px] max-md:h-[18px] flex-none"
+    class="max-md:w-[14px] max-md:h-[14px] flex-none"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >

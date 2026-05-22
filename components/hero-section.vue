@@ -7,12 +7,12 @@ const { data: hero } = await useCachedAsyncData("hero", () =>
 <template>
   <div
     v-if="hero"
-    class="container mx-auto pt-24 pb-50 max-md:pt-10 max-md:pb-16 max-md:px-4"
+    class="container mx-auto pt-[60px] pb-[100px] max-md:pt-[40px] max-md:pb-[64px]"
   >
     <div>
       <h1
         data-aos="fade-up"
-        class="text-[#2A2A2A] text-[48px]/[64px] max-md:text-[28px]/[36px] font-bold font-afacad whitespace-pre-line"
+        class="text-[#2A2A2A] text-[32px]/[43px] max-md:text-[24px]/[32px] font-medium font-afacad whitespace-pre-line"
       >
         {{ hero.headline }}
       </h1>
@@ -20,21 +20,21 @@ const { data: hero } = await useCachedAsyncData("hero", () =>
       <p
         data-aos="fade-up"
         data-aos-delay="120"
-        class="mt-7 max-md:mt-4 text-[#999999] text-[26px]/[33px] max-md:text-[15px]/[22px] font-semibold font-mulish"
+        class="mt-7 max-md:mt-4 text-[#999999] text-[16px]/[22px] max-md:text-[14px]/[20px] font-medium font-mulish"
         v-html="hero.subheadline"
       />
     </div>
     <div
       data-aos="fade-up"
       data-aos-delay="220"
-      class="font-mulish text-2xl/none max-md:text-base/none font-semibold mt-18 max-md:mt-8 flex items-center gap-4 max-md:flex-col max-md:items-stretch"
+      class="font-mulish text-[14px]/[20px] tracking-[0.02em] font-medium mt-[32px] max-md:mt-[20px] flex items-center gap-[10px] max-md:flex-col max-md:items-stretch"
     >
       <a
         :href="hero.ctaLink"
-        class="group gradient-border rounded-[100px] p-[2px] transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.98]"
+        class="group gradient-border rounded-[28px] p-[2px] transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.98]"
       >
         <div
-          class="rounded-[100px] text-white bg-[#0A0A0A] px-8 py-6 max-md:px-6 max-md:py-4 shadow-[inset_6px_6px_12px_0px_rgba(255,255,255,0.25)] flex items-center justify-center gap-4"
+          class="rounded-[28px] text-white bg-[#0A0A0A] pl-[26px] pr-[18px] py-[10px] shadow-[inset_6px_6px_12px_0px_rgba(255,255,255,0.25)] flex items-center justify-center gap-[8px]"
         >
           {{ hero.ctaLabel }}
           <span
@@ -46,10 +46,10 @@ const { data: hero } = await useCachedAsyncData("hero", () =>
       </a>
       <a
         :href="`mailto:${hero.email}`"
-        class="p-[2px] bg-[#F5F5F5] rounded-full text-[#2A2A2A] transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.98]"
+        class="p-[2px] bg-[#F5F5F5] rounded-[28px] text-[#2A2A2A] transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.98]"
       >
         <div
-          class="rounded-[100px] bg-[#F5F5F5] px-8 py-6 max-md:px-6 max-md:py-4 flex items-center justify-center gap-4"
+          class="rounded-[28px] bg-[#F5F5F5] px-[26px] py-[10px] flex items-center justify-center gap-[8px]"
         >
           {{ hero.emailLabel }}
         </div>
