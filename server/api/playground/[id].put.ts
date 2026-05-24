@@ -1,10 +1,11 @@
 import { z } from 'zod'
 import { prisma } from '~/server/utils/prisma'
-import { requireObjectId, safeAssetUrl } from '~/server/utils/validators'
+import { requireObjectId, safeAssetUrl, safeOptionalUrl } from '~/server/utils/validators'
 
 const schema = z.object({
   src: safeAssetUrl.optional(),
   label: z.string().min(1).max(200).optional(),
+  href: safeOptionalUrl,
   order: z.number().int().optional(),
 })
 

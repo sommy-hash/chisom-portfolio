@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { data: services } = await useCachedAsyncData('services', () => $fetch('/api/services'))
 const { data: siteConfig } = await useCachedAsyncData('site-config', () => $fetch('/api/site-config'))
+const { data: hero } = await useCachedAsyncData('hero', () => $fetch('/api/hero'))
 
 const available = computed(() => siteConfig.value?.availableForWork ?? false)
 </script>
@@ -68,7 +69,15 @@ const available = computed(() => siteConfig.value?.availableForWork ?? false)
       >
         <icons-warning />
         Can't find what you're looking for?
+        <a
+          v-if="hero?.email"
+          :href="`mailto:${hero.email}`"
+          class="text-[#2A2A2A] font-mulish font-medium text-[15px]/[22px] max-md:text-[14px]/[20px] underline-dots"
+        >
+          Text me!
+        </a>
         <span
+          v-else
           class="text-[#2A2A2A] font-mulish font-medium text-[15px]/[22px] max-md:text-[14px]/[20px] underline-dots"
         >
           Text me!

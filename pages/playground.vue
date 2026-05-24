@@ -52,7 +52,17 @@ const { data: images } = await useCachedAsyncData('all-playground', () => $fetch
     <div
       class="grid grid-cols-2 gap-x-[18px] gap-y-[32px] max-md:gap-y-[24px] mt-[32px] max-md:mt-[24px] max-md:grid-cols-1"
     >
-      <div v-for="(img, i) in images" :key="img.id" data-aos="fade-up" :data-aos-delay="i * 80" class="group">
+      <component
+        :is="img.href ? 'a' : 'div'"
+        v-for="(img, i) in images"
+        :key="img.id"
+        :href="img.href || undefined"
+        :target="img.href ? '_blank' : undefined"
+        :rel="img.href ? 'noopener noreferrer' : undefined"
+        data-aos="fade-up"
+        :data-aos-delay="i * 80"
+        class="group"
+      >
         <div class="rounded-[10px] overflow-hidden">
           <img
             :src="img.src"
@@ -71,7 +81,7 @@ const { data: images } = await useCachedAsyncData('all-playground', () => $fetch
             <icons-arrow-up />
           </span>
         </div>
-      </div>
+      </component>
     </div>
   </div>
 </template>

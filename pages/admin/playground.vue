@@ -9,12 +9,12 @@ const gridEl = ref<HTMLElement | null>(null)
 useDragSort(gridEl, images, '/api/playground/reorder')
 
 const addModal = ref(false)
-const editTarget = ref<{ id: string; src: string; label: string; order: number } | null>(null)
+const editTarget = ref<{ id: string; src: string; label: string; href: string; order: number } | null>(null)
 const editModal = ref(false)
 const deleteTarget = ref<{ id: string; label: string } | null>(null)
 const deleteModal = ref(false)
 
-const newImage = reactive({ src: '', label: '', order: 0 })
+const newImage = reactive({ src: '', label: '', href: '', order: 0 })
 const saving = ref(false)
 
 async function handleNewFile(e: Event) {
@@ -32,7 +32,7 @@ async function addImage() {
   try {
     await $fetch('/api/playground', { method: 'POST', body: { ...newImage } })
     toast.add({ title: 'Image added', color: 'success' })
-    Object.assign(newImage, { src: '', label: '', order: 0 })
+    Object.assign(newImage, { src: '', label: '', href: '', order: 0 })
     addModal.value = false
     await refresh()
   } catch {
@@ -43,7 +43,7 @@ async function addImage() {
 }
 
 function openEdit(img: typeof images.value extends (infer T)[] | null ? T : never) {
-  editTarget.value = { id: img!.id, src: img!.src, label: img!.label, order: img!.order }
+  editTarget.value = { id: img!.id, src: img!.src, label: img!.label, href: img!.href ?? '', order: img!.order }
   editModal.value = true
 }
 
@@ -53,7 +53,12 @@ async function saveEdit() {
   try {
     await $fetch(`/api/playground/${editTarget.value.id}`, {
       method: 'PUT',
-      body: { src: editTarget.value.src, label: editTarget.value.label, order: editTarget.value.order },
+      body: {
+        src: editTarget.value.src,
+        label: editTarget.value.label,
+        href: editTarget.value.href,
+        order: editTarget.value.order,
+      },
     })
     toast.add({ title: 'Image updated', color: 'success' })
     editModal.value = false
@@ -185,6 +190,9 @@ async function doDelete() {
           <UFormField label="Label" required>
             <UInput v-model="newImage.label" placeholder="Triply home screen" class="w-full" />
           </UFormField>
+          <UFormField label="Link" hint="Optional. Where the image links to when clicked.">
+            <UInput v-model="newImage.href" placeholder="https://dribbble.com/shots/…" class="w-full" />
+          </UFormField>
         </div>
       </template>
       <template #footer>
@@ -215,6 +223,9 @@ async function doDelete() {
           </UFormField>
           <UFormField label="Label" required>
             <UInput v-model="editTarget.label" class="w-full" />
+          </UFormField>
+          <UFormField label="Link" hint="Optional. Where the image links to when clicked.">
+            <UInput v-model="editTarget.href" placeholder="https://dribbble.com/shots/…" class="w-full" />
           </UFormField>
         </div>
       </template>
