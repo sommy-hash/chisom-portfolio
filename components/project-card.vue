@@ -40,7 +40,7 @@ defineProps({
       <span
         v-for="tag in tags"
         :key="tag"
-        class="font-mulish text-[#2A2A2A] text-[12px]/[18px] tracking-[0.02em] bg-[#F5F5F5] rounded-[4px] px-[8px] py-[3px] font-medium"
+        class="font-mulish text-[#2A2A2A] text-[12px]/[18px] tracking-[0.02em] bg-[#F5F5F5] rounded-full px-[8px] py-[3px] font-medium"
       >
         {{ tag }}
       </span>
