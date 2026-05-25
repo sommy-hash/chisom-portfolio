@@ -63,11 +63,11 @@ const { data: images } = await useCachedAsyncData('all-playground', () => $fetch
         :data-aos-delay="i * 80"
         class="group"
       >
-        <div class="rounded-[10px] overflow-hidden">
+        <div class="rounded-[10px] overflow-hidden h-[420px] max-md:h-[280px]">
           <img
             :src="img.src"
             :alt="img.label"
-            class="w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+            class="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
             draggable="false"
           />
         </div>

@@ -56,7 +56,7 @@ const available = computed(() => siteConfig.value?.availableForWork ?? false)
             to="/contact"
             target="_blank"
             rel="noopener"
-            class="inline-block mt-[18px] max-md:mt-[16px] font-mulish font-medium text-[#2A2A2A] text-[14px]/[20px] tracking-[0.02em] bg-[#F5F5F5] rounded-[28px] px-[26px] py-[10px] transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.98]"
+            class="inline-block mt-[18px] max-md:mt-[16px] font-mulish font-medium text-[#2A2A2A] text-[14px]/[20px] tracking-[0.02em] bg-[#F5F5F5] hover:bg-[#EAEAEA] rounded-[28px] px-[26px] py-[10px] transition-[transform,background-color] duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.98]"
           >
             Book a call
           </NuxtLink>
@@ -70,18 +70,13 @@ const available = computed(() => siteConfig.value?.availableForWork ?? false)
         <icons-warning />
         Can't find what you're looking for?
         <a
-          v-if="hero?.email"
-          :href="`mailto:${hero.email}`"
+          href="https://x.com/_nanasommy_"
+          target="_blank"
+          rel="noopener"
           class="text-[#2A2A2A] font-mulish font-medium text-[15px]/[22px] max-md:text-[14px]/[20px] underline-dots"
         >
           Text me!
         </a>
-        <span
-          v-else
-          class="text-[#2A2A2A] font-mulish font-medium text-[15px]/[22px] max-md:text-[14px]/[20px] underline-dots"
-        >
-          Text me!
-        </span>
       </p>
     </div>
   </section>

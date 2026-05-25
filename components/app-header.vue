@@ -87,7 +87,7 @@ onBeforeUnmount(() => {
             <img src="/chisom.jpg" alt="Chisom Chukwuemeka-Eke" class="w-full h-full object-cover" />
           </div>
           <div class="space-y-[2px] font-mulish">
-            <p class="text-[#2A2A2A] text-[20px]/[26px] max-md:text-[16px]/[22px] font-medium">
+            <p class="text-[#2A2A2A] text-[20px]/[26px] max-md:text-[16px]/[22px] font-bold">
               Chisom Chukwuemeka-Eke
             </p>
             <p class="text-[#999999] text-[15px]/[20px] max-md:text-[13px]/[18px] tracking-[0.02em] font-medium">
@@ -150,7 +150,7 @@ onBeforeUnmount(() => {
             <div class="size-9 rounded-[10px] overflow-hidden flex-none">
               <img src="/chisom.jpg" alt="Chisom Chukwuemeka-Eke" class="w-full h-full object-cover" />
             </div>
-            <span class="font-mulish font-medium text-[14px]/[20px] tracking-[0.02em] text-[#2A2A2A]">
+            <span class="font-mulish font-bold text-[14px]/[20px] tracking-[0.02em] text-[#2A2A2A]">
               Chisom Chukwuemeka-Eke
             </span>
           </div>
