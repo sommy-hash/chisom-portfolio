@@ -1,4 +1,5 @@
 export function useImageUpload() {
+  const toast = useToast()
   const uploading = ref(false)
   const error = ref<string | null>(null)
 
@@ -16,9 +17,10 @@ export function useImageUpload() {
       })
 
       return data.url
-    } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : 'Upload failed'
+    } catch (e: any) {
+      const msg = e?.statusMessage || e?.data?.statusMessage || (e instanceof Error ? e.message : 'Upload failed')
       error.value = msg
+      toast.add({ title: msg, color: 'error' })
       throw e
     } finally {
       uploading.value = false

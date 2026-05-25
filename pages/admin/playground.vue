@@ -18,9 +18,16 @@ const newImage = reactive({ src: '', label: '', href: '', order: 0 })
 const saving = ref(false)
 
 async function handleNewFile(e: Event) {
-  const file = (e.target as HTMLInputElement).files?.[0]
+  const input = e.target as HTMLInputElement
+  const file = input.files?.[0]
   if (!file) return
-  newImage.src = await upload(file)
+  try {
+    newImage.src = await upload(file)
+  } catch {
+    // toast handled inside useImageUpload
+  } finally {
+    input.value = ''
+  }
 }
 
 async function addImage() {
@@ -71,9 +78,16 @@ async function saveEdit() {
 }
 
 async function handleEditFile(e: Event) {
-  const file = (e.target as HTMLInputElement).files?.[0]
+  const input = e.target as HTMLInputElement
+  const file = input.files?.[0]
   if (!file || !editTarget.value) return
-  editTarget.value.src = await upload(file)
+  try {
+    editTarget.value.src = await upload(file)
+  } catch {
+    // toast handled inside useImageUpload
+  } finally {
+    input.value = ''
+  }
 }
 
 function confirmDelete(img: { id: string; label: string }) {

@@ -41,9 +41,16 @@ function removeCategory(cat: string) {
 }
 
 async function handleImageFile(e: Event) {
-  const file = (e.target as HTMLInputElement).files?.[0]
+  const input = e.target as HTMLInputElement
+  const file = input.files?.[0]
   if (!file) return
-  form.image = await upload(file)
+  try {
+    form.image = await upload(file)
+  } catch {
+    // toast handled inside useImageUpload
+  } finally {
+    input.value = ''
+  }
 }
 
 async function save() {
