@@ -57,7 +57,8 @@ html.nav-open #__nuxt {
   filter: blur(2px);
 }
 html.nav-open,
-html.nav-open body {
+html.nav-open body,
+html.loader-active body {
   overflow: hidden;
   touch-action: none;
   overscroll-behavior: none;
