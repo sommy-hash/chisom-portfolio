@@ -1,30 +1,58 @@
 <script setup lang="ts">
-// Wrapped in <ClientOnly> upstream, so browser APIs in setup are safe.
+// Rendered inside <ClientOnly> upstream — browser APIs in setup are safe.
 const alreadyShown =
   typeof sessionStorage !== 'undefined' && sessionStorage.getItem('site-loader-shown') === '1'
 
-const visible = ref(!alreadyShown)
-const fading = ref(false)
+const mounted = ref(!alreadyShown)
+const leaving = ref(false)
+const count = ref(0)
+
+const display = computed(() => count.value.toString().padStart(2, '0'))
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// Eased counter — fast at first, slow at the tail (looks like real loading).
+function animateCount(durationMs: number): Promise<void> {
+  return new Promise((resolve) => {
+    const start = performance.now()
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / durationMs)
+      // easeOutCubic
+      const eased = 1 - Math.pow(1 - t, 3)
+      count.value = Math.round(eased * 100)
+      if (t < 1) requestAnimationFrame(tick)
+      else resolve()
+    }
+    requestAnimationFrame(tick)
+  })
+}
 
 onMounted(async () => {
   if (alreadyShown) return
 
   document.documentElement.classList.add('loader-active')
 
-  const minHold = new Promise<void>((r) => setTimeout(r, 700))
-  const winLoad =
-    document.readyState === 'complete'
-      ? Promise.resolve()
-      : new Promise<void>((r) => window.addEventListener('load', () => r(), { once: true }))
+  if (prefersReducedMotion()) {
+    count.value = 100
+    await new Promise((r) => setTimeout(r, 400))
+  } else {
+    const winLoad =
+      document.readyState === 'complete'
+        ? Promise.resolve()
+        : new Promise<void>((r) => window.addEventListener('load', () => r(), { once: true }))
+    await Promise.all([animateCount(1700), winLoad])
+    // hold for a beat once we hit 100
+    await new Promise((r) => setTimeout(r, 240))
+  }
 
-  await Promise.all([minHold, winLoad])
-
-  fading.value = true
+  leaving.value = true
+  // curtain exit duration
   setTimeout(() => {
-    visible.value = false
+    mounted.value = false
     document.documentElement.classList.remove('loader-active')
     sessionStorage.setItem('site-loader-shown', '1')
-  }, 480)
+  }, 880)
 })
 
 onBeforeUnmount(() => {
@@ -36,87 +64,158 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    v-if="visible"
+    v-if="mounted"
     class="site-loader"
-    :class="{ 'is-fading': fading }"
+    :class="{ 'is-leaving': leaving }"
     role="status"
     aria-live="polite"
     aria-label="Loading"
   >
-    <div class="site-loader-inner">
-      <div class="size-[48px] rounded-[10px] overflow-hidden">
-        <img src="/chisom.jpg" alt="" class="w-full h-full object-cover" draggable="false" />
+    <!-- TOP BAR -->
+    <div class="loader-top">
+      <div class="loader-id">
+        <div class="loader-avatar">
+          <img src="/chisom.jpg" alt="" draggable="false" />
+        </div>
+        <p class="loader-name">Chisom Chukwuemeka-Eke</p>
       </div>
-      <div class="font-mulish text-center space-y-[4px]">
-        <p class="text-[#2A2A2A] text-[20px]/[26px] font-bold">
-          Chisom Chukwuemeka-Eke
-        </p>
-        <p class="text-[#999999] text-[13px]/[18px] tracking-[0.06em] uppercase font-medium">
-          <span class="loader-dot">•</span> Loading
-        </p>
+    </div>
+
+    <!-- CENTER COUNTER -->
+    <div class="loader-stage">
+      <div class="loader-counter" :class="{ 'is-done': count >= 100 }">
+        {{ display }}
+      </div>
+    </div>
+
+    <!-- BOTTOM PROGRESS -->
+    <div class="loader-bottom">
+      <div class="loader-progress-track">
+        <div class="loader-progress-fill" :style="{ width: count + '%' }" />
       </div>
     </div>
   </div>
 </template>
 
 <style scoped>
+/* ───────── Curtain ───────── */
 .site-loader {
   position: fixed;
   inset: 0;
   z-index: 9999;
   background: #ffffff;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 28px 32px;
+  transform: translateY(0);
+  transition: transform 0.88s cubic-bezier(0.87, 0, 0.13, 1);
+  will-change: transform;
+}
+.site-loader.is-leaving {
+  transform: translateY(-101%);
+}
+
+/* ───────── Top bar (mirrors the page header) ───────── */
+.loader-top {
+  animation: loader-fade-in 0.7s ease-out 0.05s both;
+}
+.loader-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.loader-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex: none;
+}
+.loader-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.loader-name {
+  font-family: 'Mulish', sans-serif;
+  color: #2A2A2A;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+}
+
+/* ───────── Counter ───────── */
+.loader-stage {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.48s ease;
-  opacity: 1;
-  will-change: opacity;
 }
-.site-loader.is-fading {
-  opacity: 0;
+.loader-counter {
+  font-family: 'Afacad', sans-serif;
+  font-weight: 500;
+  color: #2A2A2A;
+  font-size: clamp(120px, 22vw, 280px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.loader-counter.is-done {
+  transform: scale(1.04);
 }
 
-.site-loader-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  animation: loader-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+/* ───────── Bottom progress ───────── */
+.loader-progress-track {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: #EEEEEE;
+  overflow: hidden;
+}
+.loader-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #2A2A2A;
+  transition: width 0.12s linear;
 }
 
-@keyframes loader-rise {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
+/* ───────── Entrance ───────── */
+@keyframes loader-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ───────── Mobile ───────── */
+@media (max-width: 640px) {
+  .site-loader {
+    padding: 20px 18px;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .loader-avatar {
+    width: 40px;
+    height: 40px;
+  }
+  .loader-name {
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .loader-counter {
+    font-size: clamp(96px, 32vw, 160px);
   }
 }
 
-.loader-dot {
-  display: inline-block;
-  margin-right: 2px;
-  color: #00CF2D;
-  animation: loader-pulse 1.4s ease-in-out infinite;
-}
-
-@keyframes loader-pulse {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.4;
-    transform: scale(0.82);
-  }
-}
-
+/* ───────── Reduced motion ───────── */
 @media (prefers-reduced-motion: reduce) {
-  .site-loader-inner,
-  .loader-dot {
+  .site-loader {
+    transition: opacity 0.3s ease;
+    transform: none !important;
+  }
+  .site-loader.is-leaving {
+    opacity: 0;
+  }
+  .loader-top,
+  .loader-counter {
     animation: none;
+    transition: none;
   }
 }
 </style>
