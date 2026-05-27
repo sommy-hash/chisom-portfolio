@@ -49,6 +49,14 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'File content does not match declared type' })
   }
 
-  const url = await uploadImage(filePart.data, mimeType)
-  return { url }
+  try {
+    const url = await uploadImage(filePart.data, mimeType)
+    return { url }
+  } catch (e: unknown) {
+    const err = e as { message?: string; http_code?: number; name?: string }
+    const msg = err?.name === 'TimeoutError'
+      ? 'Image host timed out. Please try again.'
+      : err?.message || 'Image upload failed'
+    throw createError({ statusCode: 502, statusMessage: msg })
+  }
 })

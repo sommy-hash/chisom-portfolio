@@ -14,14 +14,23 @@ function configure() {
   configured = true
 }
 
-export async function uploadImage(buffer: Buffer, mimeType: string): Promise<string> {
+export async function uploadImage(buffer: Buffer, _mimeType: string): Promise<string> {
   configure()
-  const dataUri = `data:${mimeType};base64,${buffer.toString('base64')}`
 
-  const result = await cloudinary.uploader.upload(dataUri, {
-    folder: 'chisom',
-    resource_type: 'image',
-    allowed_formats: ['jpg', 'jpeg', 'png', 'webp', 'gif'],
+  const result = await new Promise<UploadApiResponse>((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      {
+        folder: 'chisom',
+        resource_type: 'image',
+        allowed_formats: ['jpg', 'jpeg', 'png', 'webp', 'gif'],
+        timeout: 60_000,
+      },
+      (err, res) => {
+        if (err || !res) reject(err ?? new Error('Cloudinary returned no result'))
+        else resolve(res)
+      },
+    )
+    Readable.from(buffer).pipe(stream)
   })
 
   return result.secure_url
