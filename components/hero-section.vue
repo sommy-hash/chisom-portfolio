@@ -34,7 +34,7 @@ const { data: hero } = await useCachedAsyncData("hero", () =>
         class="group gradient-border rounded-[28px] p-[2px] transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.98]"
       >
         <div
-          class="rounded-[28px] text-white bg-[#0A0A0A] pl-[26px] pr-[18px] py-[10px] shadow-[inset_6px_6px_12px_0px_rgba(255,255,255,0.25)] flex items-center justify-center gap-[8px]"
+          class="rounded-[28px] text-white bg-[#0A0A0A] pl-[26px] pr-[18px] py-[10px] shadow-[inset_6px_6px_12px_0px_rgba(255,255,255,0.25)] flex items-center justify-center gap-[8px] transition-colors duration-200 group-hover:bg-[#1F1F1F]"
         >
           {{ hero.ctaLabel }}
           <span
