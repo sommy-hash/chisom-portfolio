@@ -80,5 +80,16 @@ function cycleCtaHover() {
 <style lang="css" scoped>
 .gradient-border {
   background: linear-gradient(96.56deg, #2a2a2a 0%, #212121 100%);
+  transition: background 200ms ease;
+}
+/* On hover the rim tracks the active hover colour, keeping the default's
+   embossed look: a light tint of the same hue, slightly brighter at the
+   top-left, matching the inner face's white inset highlight. */
+.gradient-border:hover {
+  background: linear-gradient(
+    96.56deg,
+    color-mix(in srgb, var(--cta-hover) 80%, #fff) 0%,
+    color-mix(in srgb, var(--cta-hover) 92%, #fff) 100%
+  );
 }
 </style>
