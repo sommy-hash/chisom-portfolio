@@ -53,7 +53,10 @@ export default defineNuxtConfig({
     },
     session: {
       maxAge: 60 * 60 * 8, // 8 hours
-      cookie: { sameSite: 'strict', secure: true, httpOnly: true },
+      // 'lax' (not 'strict') so the session cookie survives the cross-site
+      // top-level redirect back from Google's OAuth consent screen; 'strict'
+      // would be withheld on that navigation and bounce the user to /login.
+      cookie: { sameSite: 'lax', secure: true, httpOnly: true },
     },
   },
 
