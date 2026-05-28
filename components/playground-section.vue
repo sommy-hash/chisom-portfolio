@@ -6,7 +6,7 @@ const { data: images } = await useCachedAsyncData('playground-preview', () => $f
   <section>
     <div>
       <NuxtImg src="/other-patterns.png" alt="" format="webp" loading="lazy" class="w-full h-[24px] max-md:h-[18px] object-cover" />
-      <div class="container mx-auto pt-[60px] pb-[80px] max-md:pt-[40px] max-md:pb-[64px]">
+      <div class="w-full mx-auto px-5 md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1280px] 2xl:max-w-[1536px] pt-[60px] pb-[80px] max-md:pt-[40px] max-md:pb-[64px]">
         <div
           data-aos="fade-up"
           class="flex items-center justify-between max-md:flex-col max-md:items-start max-md:gap-3"
