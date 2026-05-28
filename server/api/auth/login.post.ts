@@ -2,6 +2,7 @@ import bcrypt from 'bcryptjs'
 import { z } from 'zod'
 import { prisma } from '~/server/utils/prisma'
 import { getClientIp } from '~/server/utils/client-ip'
+import { isAllowedAdmin } from '~/server/utils/admin-allowlist'
 
 const schema = z.object({
   email: z.string().email().max(200),
@@ -48,7 +49,9 @@ export default defineEventHandler(async (event) => {
   const passwordHash = user?.passwordHash ?? DUMMY_HASH
   const valid = await bcrypt.compare(password, passwordHash)
 
-  if (!user || !valid) {
+  // Enforce the admin allowlist on the password path too — bcrypt.compare still
+  // runs above so a non-allowlisted email costs the same as a wrong password.
+  if (!user || !valid || !isAllowedAdmin(email)) {
     await Promise.all([
       storage.setItem(ipKey, ipAttempts + 1, { ttl: WINDOW_SECONDS }),
       storage.setItem(accountKey, accountAttempts + 1, { ttl: WINDOW_SECONDS }),

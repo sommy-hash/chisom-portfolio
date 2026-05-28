@@ -3,10 +3,23 @@ definePageMeta({ layout: false })
 
 const { loggedIn, fetch: refreshSession } = useUserSession()
 const toast = useToast()
+const route = useRoute()
 
 if (loggedIn.value) {
   navigateTo('/admin')
 }
+
+// Surface OAuth callback failures redirected back here via ?error=
+onMounted(() => {
+  const errors: Record<string, string> = {
+    unauthorized: 'That Google account is not authorised for admin access.',
+    oauth: 'Google sign-in failed. Please try again.',
+  }
+  const err = route.query.error as string | undefined
+  if (err && errors[err]) {
+    toast.add({ title: errors[err], color: 'error' })
+  }
+})
 
 const form = reactive({ email: '', password: '' })
 const loading = ref(false)
@@ -69,6 +82,23 @@ async function submit() {
           Sign in
         </UButton>
       </form>
+
+      <div class="flex items-center gap-3 my-4">
+        <span class="h-px flex-1 bg-admin-border" />
+        <span class="text-xs text-admin-muted font-mulish">or</span>
+        <span class="h-px flex-1 bg-admin-border" />
+      </div>
+
+      <UButton
+        to="/auth/google"
+        external
+        color="neutral"
+        variant="outline"
+        block
+        icon="i-logos-google-icon"
+      >
+        Continue with Google
+      </UButton>
     </UCard>
 
     <UToaster />

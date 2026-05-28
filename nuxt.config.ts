@@ -45,6 +45,12 @@ export default defineNuxtConfig({
     adminEmail: process.env.ADMIN_EMAIL,
     adminPassword: process.env.ADMIN_PASSWORD,
     adminName: process.env.ADMIN_NAME,
+    oauth: {
+      google: {
+        clientId: process.env.NUXT_OAUTH_GOOGLE_CLIENT_ID,
+        clientSecret: process.env.NUXT_OAUTH_GOOGLE_CLIENT_SECRET,
+      },
+    },
     session: {
       maxAge: 60 * 60 * 8, // 8 hours
       cookie: { sameSite: 'strict', secure: true, httpOnly: true },
