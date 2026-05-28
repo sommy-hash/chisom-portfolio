@@ -34,7 +34,7 @@ const { data: images } = await useCachedAsyncData('playground-preview', () => $f
                 <div
                   v-for="img in images"
                   :key="img.id"
-                  class="flex-none w-[260px] max-md:w-[200px] rounded-[10px] overflow-hidden select-none relative transition-transform duration-300 ease-out motion-safe:hover:scale-[1.06] hover:z-10"
+                  class="flex-none w-[300px] max-md:w-[200px] lg:w-[340px] rounded-[10px] overflow-hidden select-none relative transition-transform duration-300 ease-out motion-safe:hover:scale-[1.06] hover:z-10"
                 >
                   <img
                     :src="img.src"
@@ -48,7 +48,7 @@ const { data: images } = await useCachedAsyncData('playground-preview', () => $f
                 <div
                   v-for="img in images"
                   :key="`dup-${img.id}`"
-                  class="flex-none w-[260px] max-md:w-[200px] rounded-[10px] overflow-hidden select-none relative transition-transform duration-300 ease-out motion-safe:hover:scale-[1.06] hover:z-10"
+                  class="flex-none w-[300px] max-md:w-[200px] lg:w-[340px] rounded-[10px] overflow-hidden select-none relative transition-transform duration-300 ease-out motion-safe:hover:scale-[1.06] hover:z-10"
                 >
                   <img
                     :src="img.src"
