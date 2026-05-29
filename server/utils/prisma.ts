@@ -20,6 +20,9 @@ export const prisma = baseClient.$extends({
           return await query(args)
         } catch (err: unknown) {
           const msg = (err as Error)?.message ?? ''
+          // Log the real Prisma error — the client-facing message below is
+          // intentionally generic, so without this every DB fault is opaque.
+          console.error('[prisma] operation failed:', err)
           const isTimeout = msg.includes('timeout') || msg.includes('Server selection') || msg.includes('ECONNREFUSED')
           throw createError({
             statusCode: isTimeout ? 503 : 500,
