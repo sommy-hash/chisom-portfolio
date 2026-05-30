@@ -28,6 +28,20 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
+      script: [
+        {
+          // Pre-paint gate for the site loader. Runs synchronously in <head>
+          // before the body renders, so on the first visit of a session it
+          // flags <html> as loader-active and the SSR'd curtain
+          // (components/site-loader.vue) is painted on the very first frame —
+          // no flash of the real page first. On repeat visits the flag is
+          // absent, so the curtain stays display:none and never flashes.
+          // Stamped with the CSP nonce automatically by server/plugins/02.csp-nonce.ts.
+          innerHTML:
+            "try{if(sessionStorage.getItem('site-loader-shown')!=='1')document.documentElement.classList.add('loader-active')}catch(e){}",
+          tagPosition: 'head',
+        },
+      ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },

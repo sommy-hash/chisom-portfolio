@@ -1,9 +1,11 @@
 <script setup lang="ts">
-// Rendered inside <ClientOnly> upstream — browser APIs in setup are safe.
-const alreadyShown =
-  typeof sessionStorage !== 'undefined' && sessionStorage.getItem('site-loader-shown') === '1'
-
-const mounted = ref(!alreadyShown)
+// SSR'd into the initial HTML (not <ClientOnly>) so the curtain paints on the
+// first frame — otherwise the real page flashes before the loader mounts.
+// `mounted` must start true on both server and client so hydration matches;
+// the once-per-session decision reads sessionStorage in onMounted (client
+// only). First-paint visibility is gated by the html.loader-active class
+// (set pre-paint in nuxt.config.ts) via the CSS rule below.
+const mounted = ref(true)
 const leaving = ref(false)
 const count = ref(0)
 
@@ -29,7 +31,13 @@ function animateCount(durationMs: number): Promise<void> {
 }
 
 onMounted(async () => {
-  if (alreadyShown) return
+  const alreadyShown = sessionStorage.getItem('site-loader-shown') === '1'
+  if (alreadyShown) {
+    // Repeat visit this session: the curtain was kept hidden via CSS (no
+    // loader-active class), so nothing flashed — just drop the SSR'd node.
+    mounted.value = false
+    return
+  }
 
   document.documentElement.classList.add('loader-active')
 
@@ -113,6 +121,15 @@ onBeforeUnmount(() => {
 }
 .site-loader.is-leaving {
   transform: translateY(-101%);
+}
+/* The curtain is SSR'd into every page but only painted on the first visit of
+   a session: the pre-paint inline bootstrap (nuxt.config.ts) adds
+   html.loader-active. Without it — repeat visits, or before that script runs —
+   the curtain stays hidden so the real page never flashes behind it. The class
+   is removed at the end of the exit animation (see onMounted), by which point
+   `mounted` has gone false and the node is unmounted anyway. */
+html:not(.loader-active) .site-loader {
+  display: none;
 }
 
 /* ───────── Top bar (mirrors the page header) ───────── */
