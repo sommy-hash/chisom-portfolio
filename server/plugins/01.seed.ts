@@ -66,7 +66,7 @@ export default defineNitroPlugin(async () => {
           tags: ['Mobile App'],
           categories: ['apps'],
           description: 'I designed Rambini, a Tinder-style food delivery app that allows users to discover meals through swipe-based interactions, making food selection more engaging.',
-          href: '#',
+          href: '/case-study/rambini',
           order: 3,
           featured: true,
         },
