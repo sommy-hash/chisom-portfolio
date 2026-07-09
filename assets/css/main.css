@@ -26,10 +26,15 @@
 }
 
 @layer base {
+  html,
   body {
-    background-color: unset;
+    /* Explicit white background + light color-scheme. The body was previously
+       `unset` (transparent), so on a dark-mode OS the browser's default dark
+       canvas showed through and made the whole (light-designed) site look dark.
+       Painting the body white keeps it light regardless of the OS setting. */
+    background-color: #ffffff;
     color: unset;
-    color-scheme: unset;
+    color-scheme: light;
   }
 }
 

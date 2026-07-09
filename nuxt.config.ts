@@ -10,6 +10,10 @@ export default defineNuxtConfig({
     emitRouteChunkError: 'automatic',
   },
 
+  // Force light mode everywhere. `preference: 'light'` makes Nuxt UI / Tailwind
+  // ignore the OS setting, and the pre-paint script below (see app.head) hard-
+  // locks <html> to light so a stale `color-mode: dark` in localStorage can
+  // never re-introduce the `.dark` class.
   colorMode: {
     preference: 'light',
     fallback: 'light',
@@ -28,7 +32,19 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
+      // Tell the browser to render a light canvas from the first paint, even
+      // when the visitor's OS is in dark mode (keeps the page from flashing the
+      // dark default canvas before CSS loads).
+      meta: [{ name: 'color-scheme', content: 'light' }],
       script: [
+        {
+          // Hard-lock light mode before the first paint: strip any `.dark` class
+          // and normalise the stored color-mode to 'light' so a stale value can
+          // never flash a dark theme. Runs synchronously in <head>.
+          innerHTML:
+            "try{var d=document.documentElement;d.classList.remove('dark');d.classList.add('light');localStorage.setItem('color-mode','light')}catch(e){}",
+          tagPosition: 'head',
+        },
         {
           // Pre-paint gate for the site loader. Runs synchronously in <head>
           // before the body renders, so on the first visit of a session it
