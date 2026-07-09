@@ -154,11 +154,11 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.rambini.
     </div>
 
     <!-- Hero phones -->
-    <div class="mt-[44px] max-md:mt-[32px] overflow-x-auto cs-wide" data-aos="fade-up">
+    <div class="mt-[44px] max-md:mt-[32px] overflow-x-auto cs-wide cs-scrollrow max-md:pb-[10px]" data-aos="fade-up">
       <img
         src="/case-study/hero-phones.png"
         alt="Rambini app — meal card, welcome screen, and home"
-        class="w-full min-w-[680px]"
+        class="w-full max-md:w-auto max-md:h-[460px] max-md:max-w-none"
       />
     </div>
 
@@ -317,8 +317,8 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.rambini.
         actually need to commit in a second? I sketched versions with more and less on them until the
         card earned only the things that change a decision, nothing else.
       </p>
-      <div class="mt-[28px] cs-wide" data-aos="fade-up">
-        <img src="/case-study/wireframes.png" alt="Hand-drawn low-fidelity wireframes" class="w-full" />
+      <div class="mt-[28px] cs-wide overflow-x-auto cs-scrollrow max-md:pb-[10px]" data-aos="fade-up">
+        <img src="/case-study/wireframes.png" alt="Hand-drawn low-fidelity wireframes" class="w-full max-md:w-auto max-md:h-[460px] max-md:max-w-none" />
       </div>
 
       <!-- 3. Testing & Iteration -->
@@ -332,8 +332,8 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.rambini.
         verification — so I designed the empty and error states as real screens rather than
         afterthoughts.
       </p>
-      <div class="mt-[28px] cs-wide" data-aos="fade-up">
-        <img src="/case-study/before-after.png" alt="Before and after — adding price, distance and prep time to the card" class="w-full" />
+      <div class="mt-[28px] cs-wide overflow-x-auto cs-scrollrow max-md:pb-[10px]" data-aos="fade-up">
+        <img src="/case-study/before-after.png" alt="Before and after — adding price, distance and prep time to the card" class="w-full max-md:w-auto max-md:h-[460px] max-md:max-w-none" />
       </div>
       <div class="mt-[28px] overflow-x-auto cs-scrollrow pb-[12px]" data-aos="fade-up">
         <img src="/case-study/empty-states.png" alt="Empty and error states designed as real screens" class="h-[600px] max-md:h-[440px] w-auto max-w-none" />
@@ -459,8 +459,8 @@ const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.rambini.
         states instead of designed from scratch, which is what made covering both sides of the
         marketplace realistic for a single designer.
       </p>
-      <div class="mt-[36px] cs-wide" data-aos="fade-up">
-        <img src="/case-study/impact-phones.png" alt="Rambini — finished screens across the product" class="w-full" />
+      <div class="mt-[36px] cs-wide overflow-x-auto cs-scrollrow max-md:pb-[10px]" data-aos="fade-up">
+        <img src="/case-study/impact-phones.png" alt="Rambini — finished screens across the product" class="w-full max-md:w-auto max-md:h-[460px] max-md:max-w-none" />
       </div>
     </section>
 
