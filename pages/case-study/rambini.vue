@@ -96,8 +96,9 @@ const typeScale = [
   { size: '12px', label: 'Extra Small Body Text', px: 12, weight: 500 },
 ]
 
-// Live App Store listing.
+// Live store listings.
 const appStoreUrl = 'https://apps.apple.com/ng/app/rambini/id6752489250'
+const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.rambini.rambini'
 </script>
 
 <template>
@@ -468,25 +469,41 @@ const appStoreUrl = 'https://apps.apple.com/ng/app/rambini/id6752489250'
     <!-- APP STORE -->
     <section class="text-center" data-aos="fade-up">
       <p class="cs-eyebrow">Now Available</p>
-      <h2 class="cs-h2 mt-[14px]">Rambini Is Live On The App Store</h2>
+      <h2 class="cs-h2 mt-[14px]">Rambini Is Live On iOS &amp; Android</h2>
       <p class="cs-body mt-[16px] max-w-[600px] mx-auto">
         From concept to shipped product — Rambini is now live and available to download on the
-        App Store.
+        App Store and Google Play.
       </p>
-      <a
-        :href="appStoreUrl"
-        target="_blank"
-        rel="noopener"
-        class="inline-flex items-center gap-[12px] bg-[#0A0A0A] text-white rounded-[14px] px-[24px] py-[13px] mt-[26px] transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.98]"
-      >
-        <svg viewBox="0 0 24 24" class="w-[26px] h-[26px] shrink-0" fill="currentColor" aria-hidden="true">
-          <path d="M17.05 12.53c-.02-2.02 1.65-2.99 1.73-3.04-.94-1.38-2.4-1.57-2.92-1.59-1.24-.13-2.43.73-3.06.73-.63 0-1.6-.71-2.63-.69-1.35.02-2.6.79-3.3 2-1.41 2.44-.36 6.05 1.01 8.03.67.97 1.47 2.06 2.51 2.02 1.01-.04 1.39-.65 2.61-.65 1.22 0 1.56.65 2.63.63 1.09-.02 1.78-.99 2.44-1.96.77-1.12 1.09-2.21 1.11-2.27-.02-.01-2.13-.82-2.15-3.24zM15.03 6.6c.56-.68.94-1.62.83-2.56-.81.03-1.79.54-2.37 1.21-.52.6-.98 1.56-.86 2.48.9.07 1.83-.46 2.4-1.13z" />
-        </svg>
-        <span class="text-left leading-tight">
-          <span class="block font-mulish text-[11px]/[14px] opacity-80">Download on the</span>
-          <span class="block font-afacad font-medium text-[19px]/[23px]">App Store</span>
-        </span>
-      </a>
+      <div class="mt-[26px] flex items-center justify-center gap-[14px] flex-wrap">
+        <a
+          :href="appStoreUrl"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-[12px] bg-[#0A0A0A] text-white rounded-[14px] px-[24px] py-[13px] transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.98]"
+        >
+          <svg viewBox="0 0 24 24" class="w-[26px] h-[26px] shrink-0" fill="currentColor" aria-hidden="true">
+            <path d="M17.05 12.53c-.02-2.02 1.65-2.99 1.73-3.04-.94-1.38-2.4-1.57-2.92-1.59-1.24-.13-2.43.73-3.06.73-.63 0-1.6-.71-2.63-.69-1.35.02-2.6.79-3.3 2-1.41 2.44-.36 6.05 1.01 8.03.67.97 1.47 2.06 2.51 2.02 1.01-.04 1.39-.65 2.61-.65 1.22 0 1.56.65 2.63.63 1.09-.02 1.78-.99 2.44-1.96.77-1.12 1.09-2.21 1.11-2.27-.02-.01-2.13-.82-2.15-3.24zM15.03 6.6c.56-.68.94-1.62.83-2.56-.81.03-1.79.54-2.37 1.21-.52.6-.98 1.56-.86 2.48.9.07 1.83-.46 2.4-1.13z" />
+          </svg>
+          <span class="text-left leading-tight">
+            <span class="block font-mulish text-[11px]/[14px] opacity-80">Download on the</span>
+            <span class="block font-afacad font-medium text-[19px]/[23px]">App Store</span>
+          </span>
+        </a>
+        <a
+          :href="playStoreUrl"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-[12px] bg-[#0A0A0A] text-white rounded-[14px] px-[24px] py-[13px] transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.98]"
+        >
+          <svg viewBox="0 0 24 24" class="w-[24px] h-[24px] shrink-0" fill="currentColor" aria-hidden="true">
+            <path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z" />
+          </svg>
+          <span class="text-left leading-tight">
+            <span class="block font-mulish text-[11px]/[14px] opacity-80">Get it on</span>
+            <span class="block font-afacad font-medium text-[19px]/[23px]">Google Play</span>
+          </span>
+        </a>
+      </div>
     </section>
   </div>
 </template>
