@@ -1,16 +1,18 @@
 <script setup lang="ts">
 // Hardcoded for now — ask to make it admin-editable later if needed.
+// `logo` = monochrome mark shown small on a light tile.
+// `app`  = full-colour app icon that fills the tile.
 const tools = [
   { name: 'Figma', logo: '/tools/figma.svg' },
-  { name: 'FigJam', mono: 'F' },
+  { name: 'FigJam', logo: '/tools/figma.svg' },
   { name: 'Framer', logo: '/tools/framer.svg' },
   { name: 'Canva', logo: '/tools/canva.svg' },
-  { name: 'Jitter', mono: 'J' },
+  { name: 'Jitter', app: '/tools/jitter.png' },
   { name: 'Claude', logo: '/tools/claude.svg' },
   { name: 'ChatGPT', logo: '/tools/chatgpt.svg' },
   { name: 'v0', logo: '/tools/v0.svg' },
-  { name: 'Lovable', mono: 'L' },
-  { name: 'Higgsfield', mono: 'H' },
+  { name: 'Lovable', app: '/tools/lovable.jpeg' },
+  { name: 'Higgsfield', app: '/tools/higgsfield.jpeg' },
 ]
 </script>
 
@@ -49,20 +51,22 @@ const tools = [
           class="group flex flex-col items-center text-center"
         >
           <div
-            class="w-[64px] h-[64px] max-md:w-[56px] max-md:h-[56px] rounded-[16px] bg-[#F5F5F5] flex items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-[3px]"
+            class="w-[64px] h-[64px] max-md:w-[56px] max-md:h-[56px] rounded-[16px] overflow-hidden bg-[#F5F5F5] flex items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-[3px]"
           >
             <img
-              v-if="tool.logo"
+              v-if="tool.app"
+              :src="tool.app"
+              :alt="`${tool.name} logo`"
+              class="w-full h-full object-cover"
+              draggable="false"
+            />
+            <img
+              v-else
               :src="tool.logo"
               :alt="`${tool.name} logo`"
               class="w-[30px] h-[30px] max-md:w-[26px] max-md:h-[26px]"
               draggable="false"
             />
-            <span
-              v-else
-              class="font-afacad font-semibold text-[#2A2A2A] text-[24px]/[28px] max-md:text-[20px]/[24px]"
-              aria-hidden="true"
-            >{{ tool.mono }}</span>
           </div>
           <p
             class="font-mulish font-medium text-[#2A2A2A] text-[13px]/[18px] max-md:text-[12px]/[16px] mt-[10px]"
