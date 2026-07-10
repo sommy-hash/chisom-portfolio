@@ -6,16 +6,16 @@ useSeoMeta({
   description: 'Visual experiments, UI explorations, and interface concepts from Chisom Chukwuemeka-Eke\'s design practice.',
   ogTitle: 'UI Playground — Chisom Chukwuemeka-Eke',
   ogDescription: 'Visual experiments, UI explorations, and interface concepts from Chisom\'s design practice.',
-  ogImage: 'https://chisomce.com/og/playground.png',
+  ogImage: 'https://chisomce.com/og/playground.jpg',
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  ogImageType: 'image/png',
+  ogImageType: 'image/jpeg',
   ogUrl: 'https://chisomce.com/playground',
   ogType: 'website',
   twitterCard: 'summary_large_image',
   twitterTitle: 'UI Playground — Chisom Chukwuemeka-Eke',
   twitterDescription: 'Visual experiments and UI explorations.',
-  twitterImage: 'https://chisomce.com/og/playground.png',
+  twitterImage: 'https://chisomce.com/og/playground.jpg',
 })
 
 useHead({
