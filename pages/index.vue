@@ -4,13 +4,13 @@ useSeoMeta({
   description: 'Product designer crafting thoughtful digital experiences for apps and web products. Available for freelance and contract work.',
   ogTitle: 'Chisom Chukwuemeka-Eke — Product Designer',
   ogDescription: 'Product designer crafting thoughtful digital experiences for apps and web products. Available for freelance and contract work.',
-  ogImage: 'https://chisomce.com/chisom.jpg',
+  ogImage: 'https://chisomce.com/og/home.png',
   ogUrl: 'https://chisomce.com',
   ogType: 'website',
   twitterCard: 'summary_large_image',
   twitterTitle: 'Chisom Chukwuemeka-Eke — Product Designer',
   twitterDescription: 'Product designer crafting thoughtful digital experiences for apps and web products.',
-  twitterImage: 'https://chisomce.com/chisom.jpg',
+  twitterImage: 'https://chisomce.com/og/home.png',
 })
 
 useHead({
