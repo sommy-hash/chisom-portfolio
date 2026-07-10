@@ -47,6 +47,7 @@ useHead({
 <template>
   <hero-section />
   <projects-section />
+  <tools-section />
   <playground-section />
   <reviews-section />
   <services-section />
