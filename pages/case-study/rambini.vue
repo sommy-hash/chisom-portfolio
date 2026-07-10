@@ -9,6 +9,9 @@ useSeoMeta({
   ogDescription:
     'A swipe-to-order food app — from research to a production-ready design system and twelve end-to-end flows across three surfaces.',
   ogImage: 'https://chisomce.com/og/rambini.png',
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageType: 'image/png',
   ogUrl: 'https://chisomce.com/case-study/rambini',
   ogType: 'article',
   twitterCard: 'summary_large_image',
