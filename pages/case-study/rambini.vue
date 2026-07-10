@@ -8,7 +8,7 @@ useSeoMeta({
   ogTitle: 'Rambini — Case Study — Chisom Chukwuemeka-Eke',
   ogDescription:
     'A swipe-to-order food app — from research to a production-ready design system and twelve end-to-end flows across three surfaces.',
-  ogImage: 'https://chisomce.com/og/rambini.jpg',
+  ogImage: 'https://chisomce.com/og/rambini.jpg?v=2',
   ogImageWidth: 1200,
   ogImageHeight: 630,
   ogImageType: 'image/jpeg',
@@ -18,7 +18,7 @@ useSeoMeta({
   twitterTitle: 'Rambini — Case Study — Chisom Chukwuemeka-Eke',
   twitterDescription:
     'A swipe-to-order food app — from research to a production-ready design system and twelve end-to-end flows.',
-  twitterImage: 'https://chisomce.com/og/rambini.jpg',
+  twitterImage: 'https://chisomce.com/og/rambini.jpg?v=2',
 })
 
 useHead({

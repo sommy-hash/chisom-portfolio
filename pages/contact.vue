@@ -11,7 +11,7 @@ useSeoMeta({
   description: 'Get in touch with Chisom Chukwuemeka-Eke. Open to freelance, contract, and full-time product design opportunities.',
   ogTitle: 'Contact Chisom Chukwuemeka-Eke — Product Designer',
   ogDescription: 'Open to freelance, contract, and full-time product design opportunities. Reach out via email, LinkedIn, or book a call.',
-  ogImage: 'https://chisomce.com/og/contact.jpg',
+  ogImage: 'https://chisomce.com/og/contact.jpg?v=2',
   ogImageWidth: 1200,
   ogImageHeight: 630,
   ogImageType: 'image/jpeg',
@@ -20,7 +20,7 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
   twitterTitle: 'Contact Chisom Chukwuemeka-Eke — Product Designer',
   twitterDescription: 'Open to freelance, contract, and full-time product design opportunities.',
-  twitterImage: 'https://chisomce.com/og/contact.jpg',
+  twitterImage: 'https://chisomce.com/og/contact.jpg?v=2',
 })
 
 useHead({

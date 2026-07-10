@@ -6,7 +6,7 @@ useSeoMeta({
   description: 'Completed product design work by Chisom Chukwuemeka-Eke — apps, websites, and digital products turned from ideas into real experiences.',
   ogTitle: 'Projects — Chisom Chukwuemeka-Eke',
   ogDescription: 'Completed product design work — apps, websites, and digital products turned from ideas into real experiences.',
-  ogImage: 'https://chisomce.com/og/projects.jpg',
+  ogImage: 'https://chisomce.com/og/projects.jpg?v=2',
   ogImageWidth: 1200,
   ogImageHeight: 630,
   ogImageType: 'image/jpeg',
@@ -15,7 +15,7 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
   twitterTitle: 'Projects — Chisom Chukwuemeka-Eke',
   twitterDescription: 'Completed product design work — apps, websites, and digital products.',
-  twitterImage: 'https://chisomce.com/og/projects.jpg',
+  twitterImage: 'https://chisomce.com/og/projects.jpg?v=2',
 })
 
 useHead({

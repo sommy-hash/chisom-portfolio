@@ -4,7 +4,7 @@ useSeoMeta({
   description: 'Learn about Chisom Chukwuemeka-Eke — a product designer focused on building clear, intentional digital experiences.',
   ogTitle: 'About Chisom Chukwuemeka-Eke — Product Designer',
   ogDescription: 'Learn about Chisom Chukwuemeka-Eke — a product designer focused on building clear, intentional digital experiences.',
-  ogImage: 'https://chisomce.com/og/about.jpg',
+  ogImage: 'https://chisomce.com/og/about.jpg?v=2',
   ogImageWidth: 1200,
   ogImageHeight: 630,
   ogImageType: 'image/jpeg',
@@ -13,7 +13,7 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
   twitterTitle: 'About Chisom Chukwuemeka-Eke — Product Designer',
   twitterDescription: 'Product designer focused on building clear, intentional digital experiences.',
-  twitterImage: 'https://chisomce.com/og/about.jpg',
+  twitterImage: 'https://chisomce.com/og/about.jpg?v=2',
 })
 
 useHead({
