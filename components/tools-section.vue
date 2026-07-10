@@ -1,18 +1,19 @@
 <script setup lang="ts">
 // Hardcoded for now — ask to make it admin-editable later if needed.
-// `logo` = monochrome mark shown small on a light tile.
-// `app`  = full-colour app icon that fills the tile.
+// Every tool is a monochrome mark shown small on a light tile. The three that
+// ship only as colour app icons (Jitter, Lovable, Higgsfield) were stripped to
+// their mark and recoloured to the site ink so they match the rest.
 const tools = [
   { name: 'Figma', logo: '/tools/figma.svg' },
   { name: 'FigJam', logo: '/tools/figma.svg' },
   { name: 'Framer', logo: '/tools/framer.svg' },
   { name: 'Canva', logo: '/tools/canva.svg' },
-  { name: 'Jitter', app: '/tools/jitter.png' },
+  { name: 'Jitter', logo: '/tools/jitter-mono.png' },
   { name: 'Claude', logo: '/tools/claude.svg' },
   { name: 'ChatGPT', logo: '/tools/chatgpt.svg' },
   { name: 'v0', logo: '/tools/v0.svg' },
-  { name: 'Lovable', app: '/tools/lovable.jpeg' },
-  { name: 'Higgsfield', app: '/tools/higgsfield.jpeg' },
+  { name: 'Lovable', logo: '/tools/lovable-mono.png' },
+  { name: 'Higgsfield', logo: '/tools/higgsfield-mono.png' },
 ]
 </script>
 
@@ -54,17 +55,9 @@ const tools = [
             class="w-[64px] h-[64px] max-md:w-[56px] max-md:h-[56px] rounded-[16px] overflow-hidden bg-[#F5F5F5] flex items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-[3px]"
           >
             <img
-              v-if="tool.app"
-              :src="tool.app"
-              :alt="`${tool.name} logo`"
-              class="w-full h-full object-cover"
-              draggable="false"
-            />
-            <img
-              v-else
               :src="tool.logo"
               :alt="`${tool.name} logo`"
-              class="w-[30px] h-[30px] max-md:w-[26px] max-md:h-[26px]"
+              class="w-[30px] h-[30px] max-md:w-[26px] max-md:h-[26px] object-contain"
               draggable="false"
             />
           </div>
