@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/nexo",
+      "destination": "https://nexo-five-flax.vercel.app/nexo"
+    },
+    {
+      "source": "/nexo/:path*",
+      "destination": "https://nexo-five-flax.vercel.app/nexo/:path*"
+    }
+  ]
+}
