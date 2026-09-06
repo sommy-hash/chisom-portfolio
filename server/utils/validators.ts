@@ -35,7 +35,40 @@ function normaliseHref(value: unknown): unknown {
 }
 
 /** Link field that tolerates a bare host and still enforces a safe scheme. */
-export const lenientUrl = z.preprocess(normaliseHref, safeUrl.pipe(z.string().max(500)))
+export const lenientUrl = z.preprocess(
+  normaliseHref,
+  z
+    .string()
+    .max(500)
+    .refine(isSafeLinkUrl, {
+      message: 'Enter a full web address, like https://example.com — or leave it as #',
+    }),
+)
+
+/**
+ * Parse a request body and fail with a 400 that CARRIES THE FIELD ISSUES.
+ *
+ * `schema.parse()` throws a raw ZodError, which Nitro reports as an unhandled
+ * 500 with `data: undefined`. The browser then has nothing to show but a
+ * generic failure — which is exactly why a one-field problem in the admin
+ * looked like an unexplained outage.
+ *
+ * Returning 400 with the issues attached lets the client name the field and
+ * say what is wrong with it.
+ */
+export function parseBody<T>(schema: z.ZodType<T>, body: unknown): T {
+  const result = schema.safeParse(body)
+  if (result.success) return result.data
+
+  throw createError({
+    statusCode: 400,
+    statusMessage: 'Validation failed',
+    data: result.error.issues.map((i) => ({
+      path: i.path,
+      message: i.message,
+    })),
+  })
+}
 
 /**
  * Numeric field from an HTML number input.

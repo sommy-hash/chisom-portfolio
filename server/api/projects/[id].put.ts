@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { prisma } from '~/server/utils/prisma'
-import { requireObjectId, safeAssetUrl, lenientUrl, orderField } from '~/server/utils/validators'
+import { requireObjectId, safeAssetUrl, lenientUrl, orderField, parseBody } from '~/server/utils/validators'
 
 const schema = z.object({
   image: safeAssetUrl.optional(),
@@ -16,6 +16,6 @@ const schema = z.object({
 export default defineEventHandler(async (event) => {
   await requireAdmin(event)
   const id = requireObjectId(getRouterParam(event, 'id'))
-  const data = schema.parse(await readBody(event))
+  const data = parseBody(schema, await readBody(event))
   return prisma.project.update({ where: { id }, data })
 })
