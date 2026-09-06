@@ -63,8 +63,17 @@ async function save() {
     await $fetch('/api/projects', { method: 'POST', body: form })
     toast.add({ title: 'Project created', color: 'success' })
     router.push('/admin/projects')
-  } catch {
-    toast.add({ title: 'Failed to create project', color: 'error' })
+  } catch (e) {
+    // Surface what actually went wrong. This used to be a bare `catch` that
+    // showed "Failed to create project" no matter the cause, which made a
+    // simple validation error (a URL typed without https://) impossible to
+    // diagnose from the UI.
+    toast.add({
+      title: 'Failed to create project',
+      description: adminErrorMessage(e),
+      color: 'error',
+      duration: 8000,
+    })
   } finally {
     saving.value = false
   }

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { prisma } from '~/server/utils/prisma'
-import { requireObjectId, safeAssetUrl, safeOptionalUrl } from '~/server/utils/validators'
+import { requireObjectId, safeAssetUrl, lenientUrl, orderField } from '~/server/utils/validators'
 
 const schema = z.object({
   image: safeAssetUrl.optional(),
@@ -8,8 +8,8 @@ const schema = z.object({
   tags: z.array(z.string().max(100)).max(20).optional(),
   categories: z.array(z.string().max(100)).max(20).optional(),
   description: z.string().min(1).max(2000).optional(),
-  href: safeOptionalUrl,
-  order: z.number().int().optional(),
+  href: lenientUrl.optional(),
+  order: orderField.optional(),
   featured: z.boolean().optional(),
 })
 

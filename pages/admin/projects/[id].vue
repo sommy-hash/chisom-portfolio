@@ -60,8 +60,13 @@ async function save() {
     await $fetch(`/api/projects/${route.params.id}`, { method: 'PUT', body: form })
     toast.add({ title: 'Project updated', color: 'success' })
     router.push('/admin/projects')
-  } catch {
-    toast.add({ title: 'Update failed', color: 'error' })
+  } catch (e) {
+    toast.add({
+      title: 'Update failed',
+      description: adminErrorMessage(e),
+      color: 'error',
+      duration: 8000,
+    })
   } finally {
     saving.value = false
   }

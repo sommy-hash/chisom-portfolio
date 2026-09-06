@@ -15,6 +15,45 @@ export const safeUrl = z
   .string()
   .refine(isSafeLinkUrl, { message: 'URL must use http, https, or mailto scheme' })
 
+/**
+ * Accept a link the way a person actually types it.
+ *
+ * Typing "konectgate.com" into a URL field is the obvious thing to do, and it
+ * was being rejected outright — the admin form then showed a generic failure,
+ * so the cause was invisible. Anything that already carries a scheme, is
+ * empty, is "#", or is a root-relative path is passed through untouched;
+ * a bare host gets https:// prepended and is still validated afterwards.
+ */
+function normaliseHref(value: unknown): unknown {
+  if (typeof value !== 'string') return value
+  const v = value.trim()
+  if (!v || v === '#' || v.startsWith('/')) return v
+  if (/^[a-z][a-z0-9+.-]*:/i.test(v)) return v
+  // Looks like a bare host (has a dot, no whitespace) → assume https.
+  if (/^[^\s/]+\.[^\s/]+/.test(v)) return `https://${v}`
+  return v
+}
+
+/** Link field that tolerates a bare host and still enforces a safe scheme. */
+export const lenientUrl = z.preprocess(normaliseHref, safeUrl.pipe(z.string().max(500)))
+
+/**
+ * Numeric field from an HTML number input.
+ *
+ * Clearing the input yields "" (or NaN via v-model.number), which a plain
+ * z.number() rejects — another silent save failure. Treat "empty" as the
+ * default rather than as an error.
+ */
+export const orderField = z.preprocess((v) => {
+  if (v === '' || v === null || v === undefined) return 0
+  if (typeof v === 'number' && Number.isNaN(v)) return 0
+  if (typeof v === 'string') {
+    const n = Number(v)
+    return Number.isFinite(n) ? n : 0
+  }
+  return v
+}, z.number().int())
+
 export const safeOptionalUrl = z
   .string()
   .optional()
