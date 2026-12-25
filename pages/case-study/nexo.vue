@@ -43,13 +43,13 @@ const themes = [
 </script>
 
 <template>
-  <article>
+  <article class="nexo">
     <header class="text-col">
       <NuxtLink to="/#work" class="back">Back to work</NuxtLink>
       <h1>Nexo gives every checkout its own card.</h1>
       <p>
-        Make a card for one shop, cap what it can spend, and freeze it the moment something feels
-        off. Your real card stays out of it.
+        A fintech concept for paying online without handing over your real card. You make a virtual
+        card for one shop, set what it can spend, and freeze it if something feels off.
       </p>
       <p class="stores">
         <a :href="livePage" target="_blank" rel="noopener" data-cursor="Visit site">Live page <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 9.500l7-7M4 2.500h5.500V8" /></svg></a>
@@ -66,15 +66,15 @@ const themes = [
 
     <section class="text-col">
       <h2>The problem</h2>
-      <p class="big">Your card number has been places you haven't.</p>
+      <p class="big">We type the same card number into every site.</p>
       <p>
-        You gave it to a shop that no longer exists, and to a free trial you meant to cancel. It's
-        one number, shared with every merchant you've ever trusted for four minutes. If one of them
-        slips, <strong>the card you use for everything is exposed</strong>.
+        The shop you trust gets it. So does the one you found ten minutes ago, and the free trial
+        you meant to cancel. If one of them leaks it, you have to block
+        <strong>the card that pays for everything else</strong>.
       </p>
       <p>
-        Nexo turns that around. Each merchant gets a card of its own, and you decide when that card
-        ends.
+        I wanted a problem on one site to stay on that site. So in Nexo, every shop gets a card of
+        its own, with its own limit, and you decide when it stops working.
       </p>
     </section>
 
@@ -84,26 +84,29 @@ const themes = [
         <h2>Try it</h2>
         <p class="big">Freeze one card. The rest carry on.</p>
         <p>
-          When a site feels off, one tap pauses the card you gave it. Your other cards belong to
-          other shops, so nothing else stops.
+          If a site worries you, you're probably in a hurry. So Freeze sits right under the card, not
+          inside settings. Your other cards belong to other shops, so your subscriptions keep going.
         </p>
       </div>
     </section>
 
     <ol class="wide takeaways">
-      <li>One card.</li>
-      <li>One site.</li>
-      <li>One life.</li>
+      <li>Name the card after the shop.</li>
+      <li>Show the limit on the card itself.</li>
+      <li>Keep Freeze one tap away.</li>
     </ol>
 
     <section>
       <div class="text-col">
         <h2>Onboarding</h2>
-        <p class="big">Three screens, one promise each.</p>
+        <p class="big">The idea had to make sense before the sign-up.</p>
         <p>
-          Make a card in seconds. Use it on sites you don't trust. Keep them all in one wallet. The
-          card is the biggest thing on every screen, so the idea lands before you've read a word.
-          You can also look around as a guest before signing up.
+          A card you can throw away takes some explaining. I kept it to three short screens and made
+          the cards the biggest thing on each one, so the picture does most of the work.
+        </p>
+        <p>
+          The last screen lets you in as a guest. An app about sharing less shouldn't start by asking
+          for everything.
         </p>
       </div>
       <drag-strip src="/case-study/nexo-onboarding.webp" alt="Onboarding screens in light and dark" :width="3086" :height="1041" />
@@ -112,15 +115,15 @@ const themes = [
     <section>
       <div class="text-col">
         <h2>Everyday use</h2>
-        <p class="big">Every card says what it's for.</p>
+        <p class="big">More cards meant a new problem: telling them apart.</p>
         <p>
-          Each one is named after the shop it belongs to, and shows its limit, what's been spent and
-          whether it's active or frozen. Each has its own colour too, so you can spot the right card
-          before reading it. The rest of the app stays black, white and grey.
+          Nobody remembers a card by its number. So each one carries the shop's name, what it's for,
+          its limit, and whether it's active or frozen. Each has its own colour too, and I kept the
+          rest of the app mostly black, white and grey so the cards stand out.
         </p>
         <p>
-          On the card screen, every detail has its own copy button, because the next stop is usually
-          a checkout form.
+          You'd usually open a card's details halfway through paying for something. That's why the
+          name, number, CVV and expiry date each have their own copy button.
         </p>
       </div>
       <div class="wide wiper"><theme-wipe :screens="themes" /></div>
@@ -129,23 +132,29 @@ const themes = [
     <section>
       <div class="text-col">
         <h2>The landing page</h2>
-        <p class="big">The app is calm. The page gets to be loud.</p>
+        <p class="big">The app stays calm, so the page could be louder.</p>
         <p>
-          Its job is to make you want a card, so it opens with “Nothing should outlive the purchase”
-          and keeps that voice all the way down. I designed it in Figma, then built it with Claude.
+          Card safety isn't a thrilling subject, so I gave the page some attitude. It opens with
+          “Nothing should outlive the purchase”, and later has a word with the site that made you type
+          your CVV in Comic Sans.
+        </p>
+        <p>
+          I designed it in Figma and built it with Claude, which let me try ideas in the browser
+          quickly instead of guessing how they'd feel.
         </p>
       </div>
       <div class="wide shot"><img src="/case-study/nexo-landing.webp" alt="Nexo landing page: Nothing should outlive the purchase" width="1800" height="1223" loading="lazy"></div>
-      <p class="text-col">Freeze, limits and alerts each get a moment of their own as you scroll.</p>
+      <p class="text-col">I'd rather show a feature than describe it. As you scroll, you see a card to freeze, cards with their limits, and payments coming in as alerts.</p>
       <drag-strip src="/case-study/nexo-features.webp" alt="Landing page sections for freeze, limits and alerts" :width="4368" :height="874" />
     </section>
 
     <section class="text-col">
       <h2>Where it stands</h2>
-      <p class="big">It's a concept, with a page you can use today.</p>
+      <p class="big">It's a concept, so there are no user numbers to show.</p>
       <p>
-        Nexo isn't a real bank, so there are no user numbers to show. What you can do is open the
-        page and freeze a card yourself.
+        The app screens are designed in light and dark, and the landing page is live. The first thing
+        I'd test next is the habit: would people make a new card for each shop, or make one and use
+        it everywhere?
       </p>
       <p class="stores">
         <a :href="livePage" target="_blank" rel="noopener" data-cursor="Visit site">Live page <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 9.500l7-7M4 2.500h5.500V8" /></svg></a>
@@ -165,8 +174,8 @@ const themes = [
 .phones img { flex: none; width: 20.5%; height: auto; align-self: flex-start; margin-top: 5%; mix-blend-mode: normal; }
 .phones img:nth-child(even) { margin-top: 9%; }
 .play { background: #e6e3f4; }
-:global(html[data-theme='dark'] .studio .phones) { background: #1e1a33; }
-:global(html[data-theme='dark'] .studio article .play) { background: #1e1a33; }
+:global(html[data-theme='dark'] .studio .nexo .phones) { background: #1e1a33; }
+:global(html[data-theme='dark'] .studio .nexo .play) { background: #1e1a33; }
 /* The three card colours from the app. */
 .takeaways li { background: #35208f; }
 .takeaways li:nth-child(2) { background: #1a5c94; }

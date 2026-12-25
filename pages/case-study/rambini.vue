@@ -74,7 +74,7 @@ const flows = [
 </script>
 
 <template>
-  <article>
+  <article class="rambini">
     <header class="text-col">
       <NuxtLink to="/#work" class="back">Back to work</NuxtLink>
       <h1>Rambini turns “what do I eat?” into a swipe.</h1>
@@ -223,3 +223,7 @@ const flows = [
 </template>
 
 <style scoped src="~/assets/css/case-study.css"></style>
+
+<style scoped>
+:global(html[data-theme='dark'] .studio .rambini .play) { background: #2b1a17; }
+</style>

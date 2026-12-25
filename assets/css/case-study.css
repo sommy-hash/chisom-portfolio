@@ -28,7 +28,6 @@ dd { font-weight: 500; text-align: right; }
 
 .try { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(28px, 6vw, 80px); }
 .play { display: grid; place-items: center; height: 520px; padding: 24px; overflow: clip; border-radius: 20px; background: #f5e4e0; }
-:global(html[data-theme='dark'] .studio .play) { background: #2b1a17; }
 
 .notes { margin-top: 28px; }
 .notes li { display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; padding: 20px 0; border-top: 1px solid var(--line); }

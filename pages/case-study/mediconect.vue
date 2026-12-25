@@ -52,7 +52,7 @@ const colours = [
 </script>
 
 <template>
-  <article>
+  <article class="mediconect">
     <header class="text-col">
       <NuxtLink to="/#work" class="back">Back to work</NuxtLink>
       <h1>Mediconect brings the doctor to you.</h1>
@@ -196,9 +196,9 @@ const colours = [
 .phones img { flex: none; width: 20.5%; height: auto; align-self: flex-start; margin-top: 5%; mix-blend-mode: normal; }
 .phones img:nth-child(even) { margin-top: 9%; }
 .play, .desk { background: #dfe7f6; }
-:global(html[data-theme='dark'] .studio .phones) { background: #16233f; }
-:global(html[data-theme='dark'] .studio article .play) { background: #16233f; }
-:global(html[data-theme='dark'] .studio article .desk) { background: #16233f; }
+:global(html[data-theme='dark'] .studio .mediconect .phones) { background: #16233f; }
+:global(html[data-theme='dark'] .studio .mediconect .play) { background: #16233f; }
+:global(html[data-theme='dark'] .studio .mediconect .desk) { background: #16233f; }
 .wiper, .desk { margin-top: 40px; }
 .desk { overflow: clip; border-radius: 20px; }
 @media (max-width: 720px) {
