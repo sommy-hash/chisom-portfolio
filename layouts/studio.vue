@@ -173,6 +173,9 @@ h2 { margin-top: 18px; font-size: clamp(2.1rem, 6vw, 3.25rem); font-weight: 500;
 /* Greyed out, edge to edge, and sinking off the bottom of the page. */
 .giant { container-type: inline-size; display: flex; justify-content: space-between; margin-top: clamp(28px, 4vw, 56px); padding-inline: .5vw; color: var(--ghost); user-select: none; -webkit-user-select: none; }
 .giant b { font-size: 28.4cqw; font-weight: 700; line-height: .98; height: .66em; letter-spacing: -.04em; cursor: pointer; transition: color .3s; }
+/* iPhones add their own space under the page, for the floating address bar, so a
+   name cut off there hangs in mid-air. Show all of it instead. */
+@supports (-webkit-touch-callout: none) { .giant b { height: .87em; } }
 .giant b:hover { color: var(--ink); }
 .giant i { display: inline-block; font-style: normal; transition: transform .5s cubic-bezier(.2, 1.6, .4, 1); }
 .giant b:hover i { transform: translateY(-5%); }
