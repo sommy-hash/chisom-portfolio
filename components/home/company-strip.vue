@@ -26,5 +26,6 @@ i { background: currentColor; mask-position: center; mask-size: contain; mask-re
 b { font-size: 1.3rem; font-weight: 600; letter-spacing: -.025em; }
 @keyframes drift { to { transform: translateX(-50%); } }
 @media (max-width: 720px) { .company { padding-right: 40px; } }
-@media (prefers-reduced-motion: reduce) { .track { flex-wrap: wrap; justify-content: center; width: auto; animation: none; row-gap: 18px; } .company:nth-child(n + 7) { display: none; } }
+/* Less motion: the same single row, moved by swiping instead of by itself. */
+@media (prefers-reduced-motion: reduce) { .strip { overflow: auto hidden; scrollbar-width: none; } .strip::-webkit-scrollbar { display: none; } .track { padding-inline: 10%; animation: none; } .company:nth-child(n + 7) { display: none; } }
 </style>

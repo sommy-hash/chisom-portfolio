@@ -131,7 +131,7 @@ onBeforeUnmount(() => {
   <div class="stage">
     <section
       ref="row" class="row" :class="{ dragging }" tabindex="0" data-cursor="Drag me" aria-label="Selected screens. Scroll sideways to see more"
-      @pointerenter="paused = true" @pointerleave="paused = false" @focusin="paused = true" @focusout="paused = false"
+      @pointerenter="paused = $event.pointerType === 'mouse'" @pointerleave="paused = false" @focusin="paused = row!.matches(':focus-visible')" @focusout="paused = false"
       @pointerdown="grab" @pointermove="drag" @pointerup="release" @pointercancel="release"
     >
       <ul v-for="copy in 2" :key="copy" :aria-hidden="copy === 2 || undefined">

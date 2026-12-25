@@ -113,7 +113,7 @@ useHead({
 <style>
 .studio {
   --bg: #fafafa; --ink: #141414; --soft: #666; --line: #e4e4e4; --tile: #efefef; --press: #e2e2e2; --ghost: #e6e6e6;
-  min-height: 100vh; overflow-x: clip; background: var(--bg); color: var(--ink); color-scheme: light;
+  display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; overflow-x: clip; background: var(--bg); color: var(--ink); color-scheme: light;
   font: 400 1rem/1.6 'Instrument Sans', system-ui, sans-serif;
 }
 html[data-theme='dark'] .studio { --bg: #101010; --ink: #ededed; --soft: #9b9b9b; --line: #292929; --tile: #1b1b1b; --press: #2c2c2c; --ghost: #232323; color-scheme: dark; }
@@ -152,7 +152,10 @@ nav a:hover, .links a:hover { color: var(--ink); }
 .sun, :global(html[data-theme='dark'] .theme .moon) { opacity: 0; transform: rotate(-60deg) scale(.6); }
 :global(html[data-theme='dark'] .theme .sun) { opacity: 1; transform: none; }
 nav .router-link-exact-active:is([href='/about'], [href='/playground']) { color: var(--ink); }
-footer { overflow: clip; padding-top: clamp(20px, 3vw, 40px); }
+/* On a page shorter than the screen, the footer still ends at the bottom edge. */
+main { flex: 1 0 auto; width: 100%; }
+/* `hidden` is for older phones that don't know `clip`: without it, the big name adds blank space below. */
+footer { flex: none; overflow: hidden; overflow: clip; padding-top: clamp(20px, 3vw, 40px); }
 .ask p, .base { color: var(--soft); }
 h2 { margin-top: 18px; font-size: clamp(2.1rem, 6vw, 3.25rem); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
@@ -195,14 +198,13 @@ h2 { margin-top: 18px; font-size: clamp(2.1rem, 6vw, 3.25rem); font-weight: 500;
   .links-main.open a:nth-child(4) { transition-delay: .15s; }
 }
 @media (prefers-reduced-motion: reduce) { .burger i, .links-main, .links-main a, .theme svg, .giant b, .giant i, .actions > *, .links a { transition: none; } }
-/* Signs itself on load: the name, its two dots, then "ce". */
-@media (prefers-reduced-motion: no-preference) {
-  .signature { animation: inked .01s 2.75s backwards; }
-  .signature path { animation: sign 1.7s cubic-bezier(.4, .15, .6, .9) .25s backwards; }
-  .signature path:nth-child(2) { animation-duration: .08s; animation-delay: 2s; }
-  .signature path:nth-child(3) { animation-duration: .08s; animation-delay: 2.12s; }
-  .signature path:nth-child(4) { animation-duration: .5s; animation-delay: 2.22s; }
-}
+/* Signs itself on load: the name, its two dots, then "ce". It is small, brief and
+   stays in place, so it also plays when a phone asks for less motion. */
+.signature { animation: inked .01s 2.75s backwards; }
+.signature path { animation: sign 1.7s cubic-bezier(.4, .15, .6, .9) .25s backwards; }
+.signature path:nth-child(2) { animation-duration: .08s; animation-delay: 2s; }
+.signature path:nth-child(3) { animation-duration: .08s; animation-delay: 2.12s; }
+.signature path:nth-child(4) { animation-duration: .5s; animation-delay: 2.22s; }
 @keyframes sign { from { stroke-dashoffset: 1; } }
 @keyframes inked { from { background: transparent; } }
 </style>
