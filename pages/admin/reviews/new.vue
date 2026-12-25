@@ -72,7 +72,7 @@ const colOptions = [
         </div>
 
         <UFormField label="Company" required>
-          <UInput v-model="form.company" placeholder="Lunar Agency" class="w-full" />
+          <UInput v-model="form.company" placeholder="Lunar Solutions" class="w-full" />
         </UFormField>
 
         <UFormField label="Review Text (HTML allowed)" required>
