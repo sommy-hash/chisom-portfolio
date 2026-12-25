@@ -51,7 +51,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', look))
       </p>
     </div>
     <ul ref="row" @scroll.passive="look" @pointerdown="grab" @pointermove="drag" @pointerup="release" @pointercancel="release" @dragstart.prevent @click.capture="click">
-      <li v-for="(c, i) in projectCards" :key="c.name" :style="{ '--i': i }">
+      <li v-for="(c, i) in projectCards" :key="c.name" :data-tint="[5, 1, 3, 4, 2][i]" :style="{ '--i': i }">
         <NuxtLink :to="c.to" :target="c.to.startsWith('http') ? '_blank' : undefined" :class="c.kind" :style="{ background: c.tone }" :data-cursor="c.to.startsWith('http') ? 'Visit site' : 'Have a look'">
           <b>{{ c.name }}</b>
           <span>{{ c.line }}</span>

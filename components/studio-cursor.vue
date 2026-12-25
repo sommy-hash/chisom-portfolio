@@ -1,7 +1,13 @@
 <script setup lang="ts">
 // A multiplayer-style cursor with a name tag. Put data-cursor="Drag me" on
 // anything to change what the tag says there. Mouse only: touch screens and
-// forced-colour modes keep what they have.
+// forced-colour modes keep what they have. The colour changes from one part of
+// the page to the next; data-tint="2" on something picks its colour by number.
+// White text and both page backgrounds stay readable against all six.
+const tints = ['#2c69e4', '#bd5230', '#22805a', '#7a58d6', '#bf4570', '#1b7b8a']
+const zones = 'section, header, footer, li, [data-tint]'
+let zone: Element | null = null
+let tint = 0
 const el = ref<HTMLElement>()
 const label = ref('You')
 const shown = ref(false)
@@ -16,6 +22,14 @@ let mouse: MediaQueryList | undefined
 
 function read(target: EventTarget | null) {
   label.value = (target instanceof Element && target.closest<HTMLElement>('[data-cursor]')?.dataset.cursor) || 'You'
+  const now = target instanceof Element ? target.closest<HTMLElement>(zones) : null
+  if (!now || now === zone) return
+  zone = now
+  let next = Number(now.dataset.tint ?? [...document.querySelectorAll(zones)].indexOf(now) % tints.length)
+  // Two neighbours can land on the same colour. Move on, so it always changes.
+  if (next === tint && !now.dataset.tint) next = (next + 1) % tints.length
+  tint = next
+  el.value?.style.setProperty('--tint', tints[tint]!)
 }
 function draw() {
   const ease = calm ? 1 : 0.22
@@ -78,7 +92,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="el" class="cursor" :class="{ shown, pressed }" aria-hidden="true">
-    <svg viewBox="0 0 24 24"><path d="M4 3.500 20.500 10l-7.300 2.900L10.300 20.500z" /></svg>
+    <svg viewBox="0 0 24 24"><path d="M6 5.500 18.400 10.300l-5.700 2.400-2.400 5.700z" /></svg>
     <span>{{ label }}</span>
   </div>
 </template>
@@ -88,10 +102,11 @@ onBeforeUnmount(() => {
 </style>
 
 <style scoped>
+/* The stroke matches the fill: it is what rounds the arrow's corners. */
 .cursor { position: fixed; z-index: 100; inset: 0 auto auto 0; pointer-events: none; opacity: 0; transition: opacity .15s; }
 .shown { opacity: 1; }
-svg { position: absolute; left: -4px; top: -3px; width: 24px; transform: translate(var(--x, 0), var(--y, 0)); fill: #2f6fed; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .25)); }
-span { position: absolute; left: 0; top: 0; padding: 4px 11px; border-radius: 4px 14px 14px; background: #2f6fed; color: #fff; font-size: .84rem; font-weight: 500; line-height: 1.45; white-space: nowrap; box-shadow: 0 2px 8px rgb(0 0 0 / .16); transform: translate(calc(var(--tx, 0px) + 15px), calc(var(--ty, 0px) + 17px)) scale(var(--push, 1)); transform-origin: 0 0; }
-.flip span { border-radius: 14px 4px 14px 14px; transform: translate(calc(var(--tx, 0px) - 100% - 4px), calc(var(--ty, 0px) + 19px)) scale(var(--push, 1)); }
+svg { position: absolute; left: -4px; top: -3px; width: 24px; transform: translate(var(--x, 0), var(--y, 0)); fill: var(--tint, #2c69e4); stroke: var(--tint, #2c69e4); stroke-width: 4; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .25)); transition: fill .35s, stroke .35s; }
+span { position: absolute; left: 0; top: 0; padding: 4px 11px; border-radius: 14px; background: var(--tint, #2c69e4); color: #fff; font-size: .84rem; font-weight: 500; line-height: 1.45; white-space: nowrap; box-shadow: 0 2px 8px rgb(0 0 0 / .16); transform: translate(calc(var(--tx, 0px) + 15px), calc(var(--ty, 0px) + 17px)) scale(var(--push, 1)); transform-origin: 0 0; transition: background-color .35s; }
+.flip span { transform: translate(calc(var(--tx, 0px) - 100% - 4px), calc(var(--ty, 0px) + 19px)) scale(var(--push, 1)); }
 .pressed { --push: .93; }
 </style>
