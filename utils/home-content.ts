@@ -76,13 +76,24 @@ export const fallbackAbout = {
 }
 
 // The playground wall, for when the images saved in the admin can't be reached.
+// A copy of the admin's list, in the same order: image, name, and its post on X.
 export const fallbackPlayground = [
-  ['invite', 'Invite and earn'], ['triply', 'Triply home screen'], ['car-booking', 'Car booking'],
-  ['https://res.cloudinary.com/dxrhauaoz/image/upload/v1779911874/chisom/f7kbnuf3zvjziubx1rws.png', 'Run stats'], ['nexo-home', 'Nexo home'],
-  ['booking', 'Booking confirmed'], ['delivery', 'Delivery tracking'], ['lyst', 'Lyst sign up'], ['fuel', 'Fuel delivery'],
-  ['car', 'Car condition overview'], ['nexo-cards', 'Nexo cards'], ['nexo-onboarding', 'Nexo onboarding'],
-  ['next-onboarding-light', 'Nexo onboarding, light'], ['subscription', 'Subscription details'], ['wakajeje', 'WakaJeje home screen'],
-].map(([file, label]) => ({ id: file!, src: file!.startsWith('http') ? file! : `/playground/${file}.png`, label: label!, href: null as string | null }))
+  ['invite', 'Invite & Earn', '1986056546778755192'],
+  ['triply', 'Triply home screen', '2012140833810923645'],
+  ['car-booking', 'Car booking', '1975166406233641407'],
+  ['https://res.cloudinary.com/dxrhauaoz/image/upload/v1779911874/chisom/f7kbnuf3zvjziubx1rws.png', 'Run stats', '2054847453325566237'],
+  ['nexo-home', 'Nexo home', '2017210570177499342'],
+  ['delivery', 'Delivery', '1993614995461177570'],
+  ['booking', 'Booking', '2042560389666214104'],
+  ['lyst', 'Lyst', '2017253887963504973'],
+  ['car', 'Car condition overview', '1983877529665441888'],
+  ['fuel', 'Fuel', '2045086281391034443'],
+  ['nexo-cards', 'Nexo cards', '1996147925592727717'],
+  ['nexo-onboarding', 'Nexo onboarding', '1991446631791882429'],
+  ['next-onboarding-light', 'Onboarding light', '1991780984799522824'],
+  ['wakajeje', 'WakaJeje', '1974374998447174031'],
+  ['subscription', 'Subscription details', '2044716685718884652'],
+].map(([file, label, post]) => ({ id: file!, src: file!.startsWith('http') ? file! : `/playground/${file}.png`, label: label!, href: `https://x.com/_nanasommy_/status/${post}` as string | null }))
 
 // The Contact page, for when what's saved in the admin can't be reached.
 export const fallbackContact = [

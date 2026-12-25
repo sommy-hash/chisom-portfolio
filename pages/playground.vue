@@ -110,5 +110,7 @@ svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-l
 @media (max-width: 720px) {
   .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .large { grid-column: auto; grid-row: auto; }
+  /* An odd number of images would leave a hole at the end. */
+  .wall li:first-child:nth-last-child(odd) { grid-column: span 2; grid-row: span 2; }
 }
 </style>
