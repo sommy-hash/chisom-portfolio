@@ -46,15 +46,10 @@ export default defineNuxtConfig({
           tagPosition: 'head',
         },
         {
-          // Pre-paint gate for the site loader. Runs synchronously in <head>
-          // before the body renders, so on the first visit of a session it
-          // flags <html> as loader-active and the SSR'd curtain
-          // (components/site-loader.vue) is painted on the very first frame —
-          // no flash of the real page first. On repeat visits the flag is
-          // absent, so the curtain stays display:none and never flashes.
-          // Stamped with the CSP nonce automatically by server/plugins/02.csp-nonce.ts.
+          // Light or dark for the redesigned pages, set before the first paint
+          // so the wrong theme never flashes. See composables/useTheme.ts.
           innerHTML:
-            "try{if(sessionStorage.getItem('site-loader-shown')!=='1')document.documentElement.classList.add('loader-active')}catch(e){}",
+            "try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){}",
           tagPosition: 'head',
         },
       ],
@@ -92,6 +87,8 @@ export default defineNuxtConfig({
 
   nitro: {
     routeRules: {
+      // The Projects page is gone. Old links land on the projects on the home page.
+      '/projects': { redirect: { to: '/#work', statusCode: 301 } },
       // CSP, HSTS, COOP, CORP and Permissions-Policy are set per-request in
       // server/middleware/01.security-headers.ts so script-src can carry a
       // per-request nonce instead of 'unsafe-inline'. Static headers stay here.

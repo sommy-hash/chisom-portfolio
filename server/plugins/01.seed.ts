@@ -104,7 +104,7 @@ export default defineNitroPlugin(async () => {
           text: '<b><span class="underline-dots">Chisom</span></b> is great to work with she\'s my go to designer, understands everything and knows exactly what I want. Very quick and fast as well. Lovely working with her. Easy, fast and uncomplicated ❤️',
           name: 'Artus G.',
           role: 'Founder',
-          company: 'Lunar Agency',
+          company: 'Lunar Solutions',
           avatar: '/clients/artus.jpg',
           col: 'left',
           order: 0,
