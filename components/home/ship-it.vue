@@ -87,15 +87,12 @@ onBeforeUnmount(() => { game++; clearTimeout(timer); clearTimeout(glow) })
 <template>
   <div class="ship">
     <div class="copy">
-      <p class="big">I design it, then I build it with AI.</p>
-      <p class="soft">This December I designed Secret Santa, a small app for running a gift exchange with friends, and built it with AI.</p>
-      <a href="https://secretsanta.chisomce.com/" target="_blank" rel="noopener" data-cursor="Ho ho ho">Visit Secret Santa</a>
-      <p class="soft">Nexo's landing page started in Figma and was built with Claude.</p>
-      <a href="https://chisomce.com/nexo" target="_blank" rel="noopener" data-cursor="Visit site">See Nexo live</a>
-      <div class="play">
-        <p><b>Ship it</b><span v-if="best">Your best: v{{ best }}</span></p>
-        <p class="soft status" role="status">{{ line }}<span class="sr">{{ spoken }}</span></p>
+      <p class="big">Ship it</p>
+      <p class="soft">A memory game with the tools I use.</p>
+      <p class="soft status" role="status">{{ line }}<span class="sr">{{ spoken }}</span></p>
+      <div class="go">
         <button type="button" class="start" data-cursor="Go on" @click="start">{{ stage === 'idle' ? 'Play' : stage === 'over' ? 'Play again' : 'Start over' }}</button>
+        <span v-if="best">Your best: v{{ best }}</span>
       </div>
     </div>
     <ul ref="board" class="board" :class="stage">
@@ -112,14 +109,11 @@ onBeforeUnmount(() => { game++; clearTimeout(timer); clearTimeout(glow) })
 .ship { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 40px; }
 .copy { display: flex; flex-direction: column; align-items: flex-start; }
 .big { font-size: clamp(1.45rem, 3.4vw, 1.75rem); font-weight: 500; line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; }
-.soft { margin-top: 12px; color: var(--soft); }
-.copy > a { margin-top: 8px; padding: 6px 0; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1.5px; text-underline-offset: 5px; transition: text-decoration-color .2s; }
-.copy > a:hover { text-decoration-color: currentColor; }
-.play { width: 100%; margin-top: auto; padding-top: 28px; }
-.play b { font-weight: 500; }
-.play b + span { margin-left: 12px; color: var(--soft); font-size: .9rem; }
-.status { min-height: 3.2em; margin-top: 2px; }
-.start { min-height: 44px; margin-top: 12px; padding: 0 22px; border-radius: 99px; background: var(--ink); color: var(--bg); font-weight: 500; cursor: pointer; transition: opacity .2s, transform .2s; }
+.soft { margin-top: 6px; color: var(--soft); }
+.status { min-height: 4.8em; margin-top: 20px; color: var(--ink); }
+.go { display: flex; align-items: center; gap: 16px; margin-top: auto; }
+.go span { color: var(--soft); font-size: .9rem; }
+.start { min-height: 44px; padding: 0 22px; border-radius: 99px; background: var(--ink); color: var(--bg); font-weight: 500; cursor: pointer; transition: opacity .2s, transform .2s; }
 .start:hover { opacity: .86; }
 .start:active { transform: scale(.97); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -132,8 +126,8 @@ onBeforeUnmount(() => { game++; clearTimeout(timer); clearTimeout(glow) })
 .missed { box-shadow: inset 0 0 0 2px #2f6fed; }
 @media (max-width: 720px) {
   .ship { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .play { margin-top: 0; padding-top: 24px; }
-  .status { min-height: 1.6em; }
+  .status { min-height: 3.2em; margin-top: 14px; }
+  .go { margin-top: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .board button, .start { transition: none; } .board .lit { transform: none; } }
 </style>

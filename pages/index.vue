@@ -112,6 +112,11 @@ useHead({
 
     <section class="text-col">
       <h2>AI-assisted</h2>
+      <home-ai-work />
+    </section>
+
+    <section class="text-col">
+      <h2>Mini game</h2>
       <home-ship-it />
     </section>
 
