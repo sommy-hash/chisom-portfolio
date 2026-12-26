@@ -88,7 +88,9 @@ onBeforeUnmount(() => { game++; clearTimeout(timer); clearTimeout(glow) })
   <div class="ship">
     <div class="copy">
       <p class="big">I design it, then I build it with AI.</p>
-      <p class="soft">Nexo's landing page started in Figma and was built with Claude. These are the tools I reach for.</p>
+      <p class="soft">This December I designed Secret Santa, a small app for running a gift exchange with friends, and built it with AI.</p>
+      <a href="https://secretsanta.chisomce.com/" target="_blank" rel="noopener" data-cursor="Ho ho ho">Visit Secret Santa</a>
+      <p class="soft">Nexo's landing page started in Figma and was built with Claude.</p>
       <a href="https://chisomce.com/nexo" target="_blank" rel="noopener" data-cursor="Visit site">See Nexo live</a>
       <div class="play">
         <p><b>Ship it</b><span v-if="best">Your best: v{{ best }}</span></p>
