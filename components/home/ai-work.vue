@@ -3,6 +3,11 @@
     <p class="big">I design it, then I build it with AI.</p>
     <ul>
       <li>
+        <h3>Savor</h3>
+        <p>For all the food videos I saved and never cooked. Paste one in and it writes out the recipe.</p>
+        <a href="https://savor.chisomce.workers.dev/" target="_blank" rel="noopener" data-cursor="Get cooking">Visit Savor</a>
+      </li>
+      <li>
         <h3>Secret Santa</h3>
         <p>A small app for running a gift exchange with friends. I designed it this December and built it with AI.</p>
         <a href="https://secretsanta.chisomce.com/" target="_blank" rel="noopener" data-cursor="Ho ho ho">Visit Secret Santa</a>
